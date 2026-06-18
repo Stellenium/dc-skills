@@ -1,7 +1,12 @@
 ---
 name: eng-gpu-cluster
 description: "Design AI and HPC GPU cluster facility infrastructure including accelerator selection, rack layout, power delivery, and cooling at chip level. Use when planning GPU cluster infrastructure, designing AI training facilities, sizing racks for H100/B200/MI300X, or planning high-density compute deployments. Trigger with \"GPU cluster\", \"AI cluster design\", \"HPC facility\", \"GPU rack layout\", \"H100 infrastructure\", \"B200 deployment\", or \"AI training facility\"."
-argument-hint: "<gpu-model or workload>"
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [power-capacity-model]
+  outputs: [gpu-cluster-design]
+  argument-hint: "<gpu-model or workload>"
 ---
 
 # GPU Cluster Facility Design
@@ -129,7 +134,7 @@ If deploying mixed GPU generations:
 
 ## GPU Selection Matrix
 
-Load detailed specifications on demand from [GPU Reference](../../references/GPU-REFERENCE.md).
+Load detailed specifications on demand from [GPU Reference](references/GPU-REFERENCE.md).
 
 | GPU | TDP | Memory | Interconnect | Cooling | Training | Inference |
 |-----|-----|--------|--------------|---------|----------|-----------|
@@ -163,7 +168,7 @@ Load detailed specifications on demand from [GPU Reference](../../references/GPU
 
 Load these files on demand -- do not read upfront:
 
-- [GPU specifications](../../references/GPU-REFERENCE.md) -- All sections: accelerator specs, interconnect bandwidth, cooling requirements, rack density ranges
+- [GPU specifications](references/GPU-REFERENCE.md) -- All sections: accelerator specs, interconnect bandwidth, cooling requirements, rack density ranges
 
 ### Validation Loop
 

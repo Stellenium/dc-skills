@@ -1,6 +1,12 @@
 ---
 name: proc-schedule
 description: "Generate a data center project schedule with phase sequencing, critical path analysis, milestone tracking, and resource loading. Use when building a DC construction schedule, identifying the critical path, planning project phases and milestones, or estimating project duration and resource needs. Trigger with \"project schedule\", \"construction timeline\", \"critical path\", \"milestone schedule\", \"Gantt chart\", \"DC project timeline\", or \"how long will this take?\"."
+metadata:
+  version: "1.1"
+  category: proc
+  effort: high
+  inputs: [contract-structure, supply-chain-assessment]
+  outputs: [construction-schedule]
 ---
 
 # Construction Schedule & CPM Analysis
@@ -9,6 +15,21 @@ Generate a construction schedule with Critical Path Method analysis, long-lead
 item integration, resource loading by trade, and float analysis. The bundled
 CPM scheduler script produces deterministic critical path identification and
 Gantt-ready JSON output for data center construction projects.
+
+## What I Need from Upstream
+
+**From contract-structure (proc-contract-structure):**
+- Milestone payment schedule (triggers define schedule milestones)
+- Liquidated damages trigger dates
+- Defects liability period start date
+
+**From supply-chain-assessment (proc-supply-chain):**
+- Long-lead item delivery dates (especially transformers and generators)
+- Equipment delivery sequence by category
+- Procurement timeline constraints
+
+If upstream artifacts are not available, I will use standard DC construction
+durations and industry-standard long-lead assumptions.
 
 ## Phase 1: Critical Discovery
 
@@ -83,21 +104,6 @@ If facility type is **Modular/prefab:**
 2. What is the factory-to-site transport method and distance?
 3. How many modules per shipment?
 4. What site preparation is needed for module placement?
-
-## What I Need from Upstream
-
-**From contract-structure (proc-contract-structure):**
-- Milestone payment schedule (triggers define schedule milestones)
-- Liquidated damages trigger dates
-- Defects liability period start date
-
-**From supply-chain-assessment (proc-supply-chain):**
-- Long-lead item delivery dates (especially transformers and generators)
-- Equipment delivery sequence by category
-- Procurement timeline constraints
-
-If upstream artifacts are not available, I will use standard DC construction
-durations and industry-standard long-lead assumptions.
 
 ## Calculation Scripts
 
@@ -185,8 +191,7 @@ For campus deployments with parallel halls:
 - Resource conflicts between parallel halls must be identified and resolved
 - Staggered starts (4-8 week offsets) smooth resource loading peaks
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-construction-schedule.md`

@@ -1,6 +1,11 @@
 ---
 name: eng-fire-life-safety
 description: "Design fire detection, suppression, and life safety systems for data centers covering NFPA 75, NFPA 76, and NFPA 2001 compliance. Use when designing fire suppression for a DC, selecting clean agent systems, planning fire detection, or ensuring NFPA compliance for data center facilities. Trigger with \"fire suppression\", \"life safety\", \"NFPA\", \"fire detection\", \"clean agent\", \"fire protection for data center\", or \"FM-200\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [power-capacity-model]
+  outputs: [fire-life-safety-design]
 ---
 
 # Fire & Life Safety Design

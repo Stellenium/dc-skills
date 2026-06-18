@@ -1,7 +1,12 @@
 ---
 name: predev-permitting
 description: "Generate a jurisdiction-specific permitting roadmap for data center development with dependency tracking, critical path analysis, and timeline estimation. Use when planning permits for a DC build, navigating zoning approvals, understanding what permits a data center needs, or tracking permitting dependencies and timelines. Trigger with \"permitting roadmap\", \"DC permits\", \"zoning approval\", \"what permits do I need?\", \"building permits for data center\", or \"permitting timeline\"."
-argument-hint: "<jurisdiction>"
+metadata:
+  version: "1.1"
+  category: predev
+  inputs: [site-feasibility-report]
+  outputs: [permitting-roadmap]
+  argument-hint: "<jurisdiction>"
 ---
 
 # Permitting Roadmap
@@ -153,7 +158,7 @@ The critical path depends on jurisdiction and project specifics:
 
 Load on demand -- do not read upfront:
 
-- [Regulatory matrix](../../references/REGULATORY-MATRIX.md) -- Country-level regulatory data for international permitting requirements, data sovereignty, and foreign ownership restrictions
+- [Regulatory matrix](references/REGULATORY-MATRIX.md) -- Country-level regulatory data for international permitting requirements, data sovereignty, and foreign ownership restrictions
 
 ## Output
 

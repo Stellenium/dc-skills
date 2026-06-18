@@ -1,6 +1,10 @@
 ---
 name: bd-rfp-response
 description: "Prepare a comprehensive RFP response for data center procurement with compliance matrix, technical narrative, pricing tables, and win themes. Use when responding to a data center RFP, preparing a bid response, mapping compliance to requirements, or writing a competitive proposal for DC services. Trigger with \"RFP response\", \"bid response\", \"respond to RFP\", \"compliance matrix\", \"proposal response\", or \"help me win this RFP\"."
+metadata:
+  version: "1.1"
+  category: bd
+  outputs: [rfp-response]
 ---
 
 # RFP Response Generator
@@ -110,8 +114,7 @@ win theme. Win themes are the thread that ties the entire response together.
 - **Technical innovation:** Proprietary cooling technology, sustainability leadership, AI-ready infrastructure
 - **Risk reduction:** Proven delivery methodology, phased approach, performance guarantees
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Response Document: `<project-name>-rfp-response.md`

@@ -1,6 +1,11 @@
 ---
 name: comp-sustainability-reporting
 description: "Generate ESG framework and sustainability report for data center facilities with Scope 1/2/3 carbon accounting, water usage tracking, and renewable energy certificates. Use when preparing sustainability reports, calculating carbon footprint for a DC, tracking PUE/WUE/CUE metrics, or meeting ESG reporting requirements. Trigger with \"sustainability report\", \"ESG\", \"carbon accounting\", \"Scope 1 2 3\", \"PUE WUE CUE\", \"renewable energy certificates\", or \"DC carbon footprint\"."
+metadata:
+  version: "1.1"
+  category: comp
+  effort: high
+  outputs: [sustainability-report]
 ---
 
 # Sustainability & ESG Reporting
@@ -9,6 +14,16 @@ Generate ESG framework and sustainability report for data center facilities. Cal
 Scope 1/2/3 carbon emissions using location-based and market-based methodologies, tracks
 PUE/WUE/CUE efficiency metrics, and produces compliance gap analysis for SEC Climate
 Disclosure, EU CSRD, and SBTi. Includes bundled calculator script for deterministic results.
+
+## What I Need from Upstream
+
+This skill can be invoked independently.
+
+**If power-capacity-model is available (from eng-power-model):**
+- Total facility power consumption (IT + overhead)
+- PUE calculation with component-level detail
+- On-site generation capacity and fuel type
+- Grid interconnection capacity
 
 ## Phase 1: Critical Discovery
 
@@ -101,16 +116,6 @@ If renewable energy is part of the strategy:
 3. Renewable Energy Certificates (RECs) purchased annually (MWh)?
 4. Green tariff program participation?
 
-## What I Need from Upstream
-
-This skill can be invoked independently.
-
-**If power-capacity-model is available (from eng-power-model):**
-- Total facility power consumption (IT + overhead)
-- PUE calculation with component-level detail
-- On-site generation capacity and fuel type
-- Grid interconnection capacity
-
 ## Calculation Scripts
 
 For deterministic carbon and efficiency calculations, use the bundled script:
@@ -201,8 +206,8 @@ python3 scripts/sustainability-calculator.py \
 
 Load these files on demand -- do not read upfront:
 
-- [Power tariffs](../../references/POWER-TARIFFS.md) -- Grid carbon intensity by region for Scope 2 calculations
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
+- [Power tariffs](references/POWER-TARIFFS.md) -- Grid carbon intensity by region for Scope 2 calculations
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
 
 ### Facility Type Parameters
 
@@ -213,8 +218,7 @@ Load these files on demand -- do not read upfront:
 | Water consumption | High | Medium-High | Medium | Medium | Low | Very Low |
 | Reporting frameworks | GRI | SEC+CDP+SBTi | Government-specific | CDP+GRI | Limited | None |
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-sustainability-report.md` -- Full report
 2. `<project-name>-sustainability-report.json` -- Structured data
@@ -292,7 +296,7 @@ a recommendation to proceed with any transaction. Actual costs, revenues, and
 returns will vary based on market conditions, vendor negotiations, site-specific
 factors, and regulatory changes not modeled here.
 
-See [Disclaimer Framework](../../references/DISCLAIMER-FRAMEWORK.md) for full terms.
+See [Disclaimer Framework](references/DISCLAIMER-FRAMEWORK.md) for full terms.
 
 ---
 

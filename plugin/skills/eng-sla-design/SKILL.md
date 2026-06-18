@@ -1,6 +1,11 @@
 ---
 name: eng-sla-design
 description: "Design SLA frameworks for data center facilities with availability modeling using serial/parallel reliability chains and financial penalty structures. Use when defining uptime commitments, modeling availability targets, designing SLA penalty structures, or calculating reliability for Tier III/IV configurations. Trigger with \"SLA design\", \"availability modeling\", \"uptime target\", \"SLA framework\", \"reliability calculation\", or \"five nines\"."
+metadata:
+  version: "1.1"
+  category: eng
+  effort: high
+  outputs: [sla-framework]
 ---
 
 # SLA Framework Design
@@ -133,7 +138,7 @@ to validate that the SLA target is achievable with the designed infrastructure.
 
 Load these files on demand -- do not read upfront:
 
-- [SLA benchmarks](../../references/SLA-BENCHMARKS.md) -- Tier I-IV availability targets, component MTTR/MTBF data, credit structure templates, measurement methodology
+- [SLA benchmarks](references/SLA-BENCHMARKS.md) -- Tier I-IV availability targets, component MTTR/MTBF data, credit structure templates, measurement methodology
 
 ### Validation Loop
 

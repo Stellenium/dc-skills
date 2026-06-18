@@ -1,6 +1,11 @@
 ---
 name: predev-stakeholder-map
 description: "Map stakeholders for a data center development project with influence/interest scoring, engagement strategy, and risk assessment. Use when identifying who matters for a DC project, planning community engagement, mapping political stakeholders, or assessing opposition risk for a data center build. Trigger with \"stakeholder map\", \"stakeholder analysis\", \"community engagement\", \"who are the stakeholders?\", or \"DC political landscape\"."
+metadata:
+  version: "1.1"
+  category: predev
+  inputs: [site-feasibility-report]
+  outputs: [stakeholder-map]
 ---
 
 # Stakeholder Map

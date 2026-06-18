@@ -52,7 +52,7 @@ def build_config():
         "prompts": ["file://prompt.json"],
         "providers": [
             {
-                "id": "anthropic:messages:claude-sonnet-4-20250514",
+                "id": "anthropic:messages:claude-sonnet-4-6",
                 "config": {
                     "temperature": 0.0,
                     "max_tokens": 8192,
@@ -61,7 +61,7 @@ def build_config():
         ],
         "defaultTest": {
             "options": {
-                "provider": "anthropic:messages:claude-sonnet-4-20250514",
+                "provider": "anthropic:messages:claude-sonnet-4-6",
             },
         },
         "tests": tests,

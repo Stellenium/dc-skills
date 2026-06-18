@@ -1,6 +1,12 @@
 ---
 name: fin-project-model
 description: "Build a complete data center financial model with revenue projections, cost structure, EBITDA waterfall, IRR/NPV/MOIC calculations, and sensitivity analysis. Use when building a financial model for a DC, calculating returns, projecting revenue and EBITDA, or performing sensitivity analysis on key assumptions. Trigger with \"financial model\", \"DC pro forma\", \"IRR calculation\", \"EBITDA waterfall\", \"project economics\", \"returns analysis\", or \"build a financial model\"."
+metadata:
+  version: "1.1"
+  category: fin
+  effort: high
+  inputs: [tco-model]
+  outputs: [financial-model]
 ---
 
 # Data Center Financial Model
@@ -157,9 +163,9 @@ COST-BENCHMARKS.md regional defaults.
 
 Load these files on demand -- do not read upfront:
 
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional construction $/MW and labor indices for revenue/cost validation
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- ITC, PTC, MACRS, Section 179D, bonus depreciation, Opportunity Zone modeling
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required financial and tax disclaimer language
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Regional construction $/MW and labor indices for revenue/cost validation
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- ITC, PTC, MACRS, Section 179D, bonus depreciation, Opportunity Zone modeling
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required financial and tax disclaimer language
 
 ### Validation Loop
 
@@ -258,39 +264,7 @@ This skill produces two files:
 | Section 179D | [$X M] | [Y/N] | [sqft * rate] |
 
 #### 10. Disclaimers
-
----
-
-FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic
-analyses produced by this skill are for preliminary planning and evaluation
-purposes only. This is not investment advice, financial advice, or
-a recommendation to proceed with any transaction. Actual costs, revenues, and
-returns will vary based on market conditions, vendor negotiations, site-specific
-factors, and regulatory changes not modeled here.
-
-All financial outputs are presented as ranges where possible. Point estimates
-should be treated as order-of-magnitude guidance, not bankable figures. Users
-must engage qualified financial advisors, tax professionals, and legal counsel
-before making investment decisions based on these outputs.
-
-Sensitivity analyses are provided to illustrate the impact of key variable
-changes. They do not represent probabilistic forecasts or guarantee that
-outcomes will fall within the stated ranges.
-
----
-
-TAX DISCLAIMER: Tax incentive calculations (ITC, PTC, MACRS, Section 179D,
-Opportunity Zones, cost segregation, bonus depreciation) are estimates based
-on current tax law as of the reference data publication date. Tax law is
-subject to legislative change, IRS guidance updates, and judicial
-interpretation.
-
-Tax benefits modeled here assume qualification criteria are met. Actual
-qualification depends on project-specific facts reviewed by a qualified tax
-advisor. Do not rely on these estimates for tax planning, tax filing, or
-investment structuring without professional tax counsel.
-
----
+[See Disclaimer section below]
 
 ### JSON Sidecar
 
@@ -330,6 +304,41 @@ For deterministic financial calculations, use the bundled script:
 - `scripts/waterfall-model.py` -- IRR/NPV/MOIC calculation with multi-tranche equity waterfall distribution
 
 Requires: Python 3.11+ (stdlib only, no external dependencies)
+
+## Disclaimer
+
+---
+
+FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic
+analyses produced by this skill are for preliminary planning and evaluation
+purposes only. This is not investment advice, financial advice, or
+a recommendation to proceed with any transaction. Actual costs, revenues, and
+returns will vary based on market conditions, vendor negotiations, site-specific
+factors, and regulatory changes not modeled here.
+
+All financial outputs are presented as ranges where possible. Point estimates
+should be treated as order-of-magnitude guidance, not bankable figures. Users
+must engage qualified financial advisors, tax professionals, and legal counsel
+before making investment decisions based on these outputs.
+
+Sensitivity analyses are provided to illustrate the impact of key variable
+changes. They do not represent probabilistic forecasts or guarantee that
+outcomes will fall within the stated ranges.
+
+---
+
+TAX DISCLAIMER: Tax incentive calculations (ITC, PTC, MACRS, Section 179D,
+Opportunity Zones, cost segregation, bonus depreciation) are estimates based
+on current tax law as of the reference data publication date. Tax law is
+subject to legislative change, IRS guidance updates, and judicial
+interpretation.
+
+Tax benefits modeled here assume qualification criteria are met. Actual
+qualification depends on project-specific facts reviewed by a qualified tax
+advisor. Do not rely on these estimates for tax planning, tax filing, or
+investment structuring without professional tax counsel.
+
+---
 
 ## Evaluations
 

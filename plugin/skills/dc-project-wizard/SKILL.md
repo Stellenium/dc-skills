@@ -1,7 +1,10 @@
 ---
 name: dc-project-wizard
 description: "Interactively scope a data center project and produce a customized execution plan. Use when starting any data center development project, when asking \"where do I start with a data center?\", when scoping a new DC build, when planning a data center from scratch, or when determining which DC skills to run and in what order. Trigger with \"new data center project\", \"scope a DC\", \"data center wizard\", \"plan a data center build\", or \"which skills do I need?\"."
-argument-hint: "<project-type or location>"
+metadata:
+  version: "1.1"
+  category: wizard
+  argument-hint: "<project-type or location>"
 ---
 
 # Data Center Project Wizard
@@ -147,8 +150,7 @@ Cross-reference the project location and parameters against shared reference dat
 
 **Risk flag format:** Each flag should include: risk category, severity (HIGH/MEDIUM/LOW), description, source reference file, and recommended mitigation action.
 
-## Output Template
-
+## Output
 Generate the project plan using this structure:
 
 ```markdown

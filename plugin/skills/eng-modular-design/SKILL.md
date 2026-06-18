@@ -1,6 +1,11 @@
 ---
 name: eng-modular-design
 description: "Design modular and prefab data center facilities including pod sizing, factory vs field construction analysis, and transport logistics. Use when evaluating modular DC solutions, designing prefab data centers, comparing modular vs stick-built approaches, or planning containerized or pod-based deployments. Trigger with \"modular data center\", \"prefab DC\", \"containerized data center\", \"pod design\", \"factory-built\", or \"modular vs stick-built\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [power-capacity-model]
+  outputs: [modular-design-report]
 ---
 
 # Modular Data Center Design
@@ -116,7 +121,7 @@ and redundancy level, or use industry-standard defaults.
 
 Load these files on demand -- do not read upfront:
 
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Section matching region for modular vs stick-built cost comparison
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Section matching region for modular vs stick-built cost comparison
 
 ### Quality Check
 

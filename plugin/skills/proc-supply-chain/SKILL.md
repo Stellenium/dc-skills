@@ -1,6 +1,11 @@
 ---
 name: proc-supply-chain
 description: "Assess data center supply chain risks with lead time modeling, vendor diversification scoring, and mitigation strategies for critical equipment. Use when evaluating supply chain risk for DC equipment, planning procurement timelines, assessing vendor concentration, or building mitigation plans for long-lead items. Trigger with \"supply chain\", \"lead times\", \"vendor diversification\", \"procurement risk\", \"long-lead items\", \"supply chain risk\", or \"equipment delivery timeline\"."
+metadata:
+  version: "1.1"
+  category: proc
+  inputs: [equipment-spec-package]
+  outputs: [supply-chain-assessment]
 ---
 
 # Supply Chain Risk Assessment
@@ -9,6 +14,17 @@ Assess supply chain risks for data center equipment procurement. Covers lead
 time analysis, single-source dependency identification, geopolitical risk
 factors, and alternative supplier strategies. Produces a risk matrix with
 mitigation recommendations and a total procurement timeline estimate.
+
+## What I Need from Upstream
+
+**From equipment-spec-package (proc-equipment-spec):**
+- Equipment list with quantities and specifications
+- Performance requirements per category
+- Compliance requirements (UL, CE, seismic)
+- Preferred vendor list (if any)
+
+If upstream artifact is not available, I will develop the equipment list
+from discovery questions and standard DC equipment configurations.
 
 ## Phase 1: Critical Discovery
 
@@ -80,17 +96,6 @@ If multi-site deployment:
 3. Can equipment be standardized across sites?
 4. Is there a central staging/warehouse location?
 
-## What I Need from Upstream
-
-**From equipment-spec-package (proc-equipment-spec):**
-- Equipment list with quantities and specifications
-- Performance requirements per category
-- Compliance requirements (UL, CE, seismic)
-- Preferred vendor list (if any)
-
-If upstream artifact is not available, I will develop the equipment list
-from discovery questions and standard DC equipment configurations.
-
 ## Lead Time Database
 
 Current lead time estimates for major DC equipment categories. Lead times
@@ -149,8 +154,7 @@ in most DC development models. This assessment covers facility infrastructure on
 - **Buffer time:** Add 10-15% schedule buffer for long-lead items in construction schedule
 - **Vendor-managed inventory:** Negotiate VMI for high-consumption items (cabling, racks, PDUs)
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-supply-chain-assessment.md`

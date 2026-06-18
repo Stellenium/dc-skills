@@ -1,6 +1,10 @@
 ---
 name: fin-insurance-program
 description: "Design a data center insurance program covering 6 coverage types with recommended limits, retention strategy, and premium drivers. Use when designing insurance for a DC, evaluating coverage requirements, structuring retention and deductibles, or understanding what insurance a data center needs. Trigger with \"insurance program\", \"DC insurance\", \"coverage requirements\", \"builder's risk\", \"business interruption\", or \"what insurance does a data center need?\"."
+metadata:
+  version: "1.1"
+  category: fin
+  outputs: [insurance-program]
 ---
 
 # Insurance Program Design
@@ -10,6 +14,16 @@ Produces recommended limits, retention strategy, premium driver analysis, key
 exclusions to negotiate, and broker engagement guidance. NOT a premium calculator --
 quantitative rate estimation requires broker market engagement. This skill structures
 the program for informed broker negotiation.
+
+## What I Need from Upstream
+
+This skill can be invoked independently.
+
+**If project-financial-model is available (from fin-project-model):**
+- Total investment / TIV for limit sizing
+- Revenue projections for BI calculations
+- Debt covenants requiring insurance minimums
+- Operating expense structure for coverage cost analysis
 
 ## Phase 1: Critical Discovery
 
@@ -96,16 +110,6 @@ If Battery Energy Storage (BESS) is present:
 4. Distance from main building?
 5. Thermal management system?
 6. Prior thermal events or warranty claims?
-
-## What I Need from Upstream
-
-This skill can be invoked independently.
-
-**If project-financial-model is available (from fin-project-model):**
-- Total investment / TIV for limit sizing
-- Revenue projections for BI calculations
-- Debt covenants requiring insurance minimums
-- Operating expense structure for coverage cost analysis
 
 ## Analysis & Output
 
@@ -292,10 +296,9 @@ contractual liability for service level breaches.
 
 Load these files on demand -- do not read upfront:
 
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-insurance-program.md` -- Full program recommendation
 2. `<project-name>-insurance-program.json` -- Structured data
@@ -361,7 +364,7 @@ Sensitivity analyses are provided to illustrate the impact of key variable
 changes. They do not represent probabilistic forecasts or guarantee that
 outcomes will fall within the stated ranges.
 
-See [Disclaimer Framework](../../references/DISCLAIMER-FRAMEWORK.md) for full terms.
+See [Disclaimer Framework](references/DISCLAIMER-FRAMEWORK.md) for full terms.
 
 ---
 

@@ -1,6 +1,10 @@
 ---
 name: comp-certification
 description: "Generate a certification roadmap for data center facilities covering ISO 27001, SOC 2, Uptime Institute Tier, PCI DSS, and HIPAA. Use when planning DC certifications, preparing for ISO 27001 audit, pursuing Uptime Institute tier certification, or building a compliance roadmap for a data center. Trigger with \"certification roadmap\", \"ISO 27001\", \"SOC 2\", \"Uptime Institute\", \"PCI DSS\", \"HIPAA\", or \"DC compliance certifications\"."
+metadata:
+  version: "1.1"
+  category: comp
+  outputs: [certification-roadmap]
 ---
 
 # Certification Roadmap
@@ -8,6 +12,15 @@ description: "Generate a certification roadmap for data center facilities coveri
 Generate a certification roadmap for data center facilities. Produces per-certification
 gap analysis, implementation timeline, audit preparation, cost estimation, and an
 overlapping-controls matrix showing shared and unique controls across all selected certifications.
+
+## What I Need from Upstream
+
+This skill can be invoked independently.
+
+**If sovereignty-assessment is available (from comp-sovereignty):**
+- Applicable regulatory frameworks and compliance status
+- Jurisdiction-specific certification requirements
+- Data classification level driving certification scope
 
 ## Phase 1: Critical Discovery
 
@@ -103,15 +116,6 @@ If EN 50600 is selected:
    - Energy Efficiency Enabling 0-5
 2. Primary market driver (EU public sector, insurance, internal governance)?
 
-## What I Need from Upstream
-
-This skill can be invoked independently.
-
-**If sovereignty-assessment is available (from comp-sovereignty):**
-- Applicable regulatory frameworks and compliance status
-- Jurisdiction-specific certification requirements
-- Data classification level driving certification scope
-
 ## Analysis & Output
 
 ### Process
@@ -193,11 +197,10 @@ assume Tier certification provides ISO 27001 credit.
 
 Load these files on demand -- do not read upfront:
 
-- [Regulatory matrix](../../references/REGULATORY-MATRIX.md) -- Country-specific certification requirements and recognition
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
+- [Regulatory matrix](references/REGULATORY-MATRIX.md) -- Country-specific certification requirements and recognition
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-certification-roadmap.md` -- Full report
 2. `<project-name>-certification-roadmap.json` -- Structured data for downstream skills
@@ -300,7 +303,7 @@ Where jurisdiction-specific caveats are noted, they highlight known areas of
 regulatory complexity or recent change. Absence of a caveat does not imply
 regulatory simplicity or stability.
 
-See [Disclaimer Framework](../../references/DISCLAIMER-FRAMEWORK.md) for full terms.
+See [Disclaimer Framework](references/DISCLAIMER-FRAMEWORK.md) for full terms.
 
 ---
 

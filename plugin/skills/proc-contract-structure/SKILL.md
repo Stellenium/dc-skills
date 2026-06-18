@@ -1,6 +1,11 @@
 ---
 name: proc-contract-structure
 description: "Structure procurement contracts for data center projects with FIDIC-aligned terms, milestone payments, performance guarantees, and risk allocation. Use when structuring a DC construction contract, defining milestone payment schedules, allocating risk in procurement agreements, or selecting contract types (EPC, design-build, CM-at-risk). Trigger with \"contract structure\", \"EPC contract\", \"FIDIC\", \"milestone payments\", \"procurement contract\", \"DC construction contract\", or \"risk allocation\"."
+metadata:
+  version: "1.1"
+  category: proc
+  inputs: [bid-evaluation-report, rfp-package]
+  outputs: [contract-structure]
 ---
 
 # Contract Structure & Form Selection
@@ -10,6 +15,22 @@ fit-out. Recommends the appropriate FIDIC contract form based on design
 responsibility and risk appetite, then produces a complete contract structure
 with milestone payment schedule, retention terms, warranties, liquidated damages,
 and performance guarantees.
+
+## What I Need from Upstream
+
+**From rfp-package (proc-rfp-generator):**
+- Scope of work definition
+- Evaluation criteria and weights
+- Commercial terms framework
+- Technical requirements and specifications
+
+**From bid-evaluation-report (proc-bid-evaluation):**
+- Recommended contractor and rationale
+- Negotiation points identified during evaluation
+- Risk factors from bid analysis
+
+If upstream artifacts are not available, I will gather project details
+directly through discovery questions.
 
 ## Phase 1: Critical Discovery
 
@@ -92,28 +113,12 @@ If facility type is **Sovereign:**
 3. Is there a government procurement framework that must be followed?
 4. Are there sovereign immunity or dispute resolution constraints?
 
-## What I Need from Upstream
-
-**From rfp-package (proc-rfp-generator):**
-- Scope of work definition
-- Evaluation criteria and weights
-- Commercial terms framework
-- Technical requirements and specifications
-
-**From bid-evaluation-report (proc-bid-evaluation):**
-- Recommended contractor and rationale
-- Negotiation points identified during evaluation
-- Risk factors from bid analysis
-
-If upstream artifacts are not available, I will gather project details
-directly through discovery questions.
-
 ## Reference Data
 
 Load on demand -- do not read upfront:
 
-- [FIDIC contract forms](../../references/FIDIC-CONTRACTS.md) -- Contract form comparison, risk allocation matrix, key clause summaries for Red/Yellow/Silver/Gold Book selection
-- [SLA benchmarks](../../references/SLA-BENCHMARKS.md) -- Tier I-IV availability targets, MTTR/MTBF benchmarks for performance guarantee thresholds
+- [FIDIC contract forms](references/FIDIC-CONTRACTS.md) -- Contract form comparison, risk allocation matrix, key clause summaries for Red/Yellow/Silver/Gold Book selection
+- [SLA benchmarks](references/SLA-BENCHMARKS.md) -- Tier I-IV availability targets, MTTR/MTBF benchmarks for performance guarantee thresholds
 
 ## Contract Structure Analysis
 
@@ -200,8 +205,7 @@ Reference SLA-BENCHMARKS.md for availability targets by Tier:
 | Delay LD rate | 0.1%/day | 0.3-0.5%/day | 0.5%/day | 0.1-0.2%/day | 0.3%/day | 0.1%/day |
 | Performance LDs | PUE only | PUE + capacity + availability | Full suite | PUE + availability | PUE + capacity | Minimal |
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-contract-structure.md`

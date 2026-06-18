@@ -1,7 +1,12 @@
 ---
 name: proc-rfp-generator
 description: "Generate RFP documents for data center equipment and services with technical specifications, evaluation criteria, and scoring methodology. Use when creating an RFP for DC equipment, writing procurement documents, defining evaluation criteria for vendor selection, or building scoring rubrics for bids. Trigger with \"RFP\", \"request for proposal\", \"procurement RFP\", \"vendor RFP\", \"equipment RFP\", \"generate an RFP\", or \"write a data center RFP\"."
-argument-hint: "<equipment-or-service-type>"
+metadata:
+  version: "1.1"
+  category: proc
+  inputs: [cooling-design-report, power-capacity-model, site-feasibility-report]
+  outputs: [rfp-document]
+  argument-hint: "<equipment-or-service-type>"
 ---
 
 # RFP Generator
@@ -10,6 +15,29 @@ Generate complete, issuable Request for Proposal documents for data center const
 equipment procurement, or managed services. Synthesizes upstream engineering artifacts
 into a procurement-ready document with technical specifications, evaluation criteria,
 weighted scoring, commercial terms, and contract form selection.
+
+## What I Need from Upstream
+
+**From site-feasibility-report (predev-site-feasibility):**
+- Project location and site description
+- Site constraints and environmental factors
+- Zoning status and entitlements
+- Utility availability (power, water, fiber)
+
+**From power-capacity-model (eng-power-model):**
+- Electrical specifications: utility feed voltage, capacity (MW), redundancy tier
+- UPS configuration and capacity
+- PDU/RPP distribution architecture
+- Phased build-out schedule with power per phase
+
+**From cooling-design-report (eng-cooling-design):**
+- Mechanical specifications: cooling technology, total cooling capacity (kW)
+- Equipment list (chillers, CRAHs, CDUs, cooling towers)
+- Water requirements (consumption, supply pressure)
+- PUE contribution from cooling systems
+
+If upstream artifacts are not available, I will ask you for the technical requirements
+or generate placeholder specifications marked [TO BE CONFIRMED].
 
 ## Phase 1: Critical Discovery
 
@@ -94,29 +122,6 @@ If scope spans multiple packages:
 2. What interface coordination requirements exist between packages?
 3. Who manages coordination? (owner, lead contractor, separate CM)
 
-## What I Need from Upstream
-
-**From site-feasibility-report (predev-site-feasibility):**
-- Project location and site description
-- Site constraints and environmental factors
-- Zoning status and entitlements
-- Utility availability (power, water, fiber)
-
-**From power-capacity-model (eng-power-model):**
-- Electrical specifications: utility feed voltage, capacity (MW), redundancy tier
-- UPS configuration and capacity
-- PDU/RPP distribution architecture
-- Phased build-out schedule with power per phase
-
-**From cooling-design-report (eng-cooling-design):**
-- Mechanical specifications: cooling technology, total cooling capacity (kW)
-- Equipment list (chillers, CRAHs, CDUs, cooling towers)
-- Water requirements (consumption, supply pressure)
-- PUE contribution from cooling systems
-
-If upstream artifacts are not available, I will ask you for the technical requirements
-or generate placeholder specifications marked [TO BE CONFIRMED].
-
 ## Facility Type Parameters
 
 | Parameter | Traditional | Hyperscale | Sovereign | Colo | Modular | Edge |
@@ -187,10 +192,9 @@ The generated RFP document contains seven sections assembled from discovery and 
 
 Load on demand -- do not read upfront:
 
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional $/MW for should-cost estimates and evaluation threshold setting
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Regional $/MW for should-cost estimates and evaluation threshold setting
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-rfp-document.md`

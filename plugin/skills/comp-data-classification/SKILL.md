@@ -1,6 +1,10 @@
 ---
 name: comp-data-classification
 description: "Generate a data classification framework for data center facilities covering classification levels, handling requirements, and access controls. Use when building a data classification scheme, defining handling requirements by sensitivity level, or mapping classification to access controls and storage requirements. Trigger with \"data classification\", \"classification framework\", \"data handling\", \"sensitivity levels\", \"information classification\", or \"data categories\"."
+metadata:
+  version: "1.1"
+  category: comp
+  outputs: [data-classification-framework]
 ---
 
 # Data Classification Framework
@@ -9,6 +13,16 @@ Generate a data classification framework for data center facilities. Defines cla
 levels with per-level handling requirements, encryption standards, physical security mapping,
 and mixed-sensitivity architecture guidance for facilities hosting multiple classification
 levels simultaneously. Consumes REGULATORY-MATRIX.md for jurisdiction-specific requirements.
+
+## What I Need from Upstream
+
+This skill can be invoked independently.
+
+**If sovereignty-assessment is available (from comp-sovereignty):**
+- Applicable regulatory frameworks and jurisdiction analysis
+- Data residency and sovereignty requirements
+- Foreign ownership assessment affecting classification trust
+- Cross-border transfer restrictions
 
 ## Phase 1: Critical Discovery
 
@@ -93,16 +107,6 @@ If HIPAA or PCI DSS applies:
 2. Cardholder data environment (CDE) scope?
 3. Existing BAA (Business Associate Agreement) framework?
 4. Network segmentation architecture in place?
-
-## What I Need from Upstream
-
-This skill can be invoked independently.
-
-**If sovereignty-assessment is available (from comp-sovereignty):**
-- Applicable regulatory frameworks and jurisdiction analysis
-- Data residency and sovereignty requirements
-- Foreign ownership assessment affecting classification trust
-- Cross-border transfer restrictions
 
 ## Analysis & Output
 
@@ -192,8 +196,8 @@ This skill can be invoked independently.
 
 Load these files on demand -- do not read upfront:
 
-- [Regulatory matrix](../../references/REGULATORY-MATRIX.md) -- Country-specific data classification frameworks and requirements
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
+- [Regulatory matrix](references/REGULATORY-MATRIX.md) -- Country-specific data classification frameworks and requirements
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
 
 ### Facility Type Parameters
 
@@ -204,8 +208,7 @@ Load these files on demand -- do not read upfront:
 | TEMPEST requirement | Never | Rare | Common | Rare | Possible | Never |
 | Physical separation cost | N/A | Medium | Very High | High | Low | N/A |
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-data-classification-framework.md` -- Full report
 2. `<project-name>-data-classification-framework.json` -- Structured data
@@ -314,7 +317,7 @@ Where jurisdiction-specific caveats are noted, they highlight known areas of
 regulatory complexity or recent change. Absence of a caveat does not imply
 regulatory simplicity or stability.
 
-See [Disclaimer Framework](../../references/DISCLAIMER-FRAMEWORK.md) for full terms.
+See [Disclaimer Framework](references/DISCLAIMER-FRAMEWORK.md) for full terms.
 
 ---
 

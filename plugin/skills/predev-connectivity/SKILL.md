@@ -1,6 +1,10 @@
 ---
 name: predev-connectivity
 description: "Assess data center connectivity requirements including carrier strategy, fiber entrance design, meet-me room planning, and IX peering. Use when planning network infrastructure for a DC, evaluating fiber availability at a site, designing carrier-neutral connectivity, or assessing IX peering options. Trigger with \"DC connectivity\", \"fiber assessment\", \"meet-me room\", \"carrier strategy\", \"network design for data center\", or \"IX peering\"."
+metadata:
+  version: "1.1"
+  category: predev
+  outputs: [connectivity-assessment]
 ---
 
 # Data Center Connectivity Assessment
@@ -9,6 +13,14 @@ Evaluate data center connectivity infrastructure including fiber access, carrier
 diversity, meet-me room design, Internet exchange peering strategy, and subsea
 cable assessment. This is an independent entry-point skill -- no upstream artifacts
 are required. Produces a connectivity assessment for project planning.
+
+## What I Need from Upstream
+
+This skill is an independent entry point -- no upstream artifacts are required.
+
+**Optional:** If a site-feasibility-report is available (from predev-site-feasibility),
+the connectivity assessment will use location data and connectivity factor scoring
+to enrich the analysis. Otherwise, location context is gathered directly from the user.
 
 ## Phase 1: Critical Discovery
 
@@ -101,14 +113,6 @@ If Phase 1 answer is **Brownfield**:
 - Domestic-only routing requirements (no international transit)?
 - TEMPEST or emanations security for fiber entrance?
 
-## What I Need from Upstream
-
-This skill is an independent entry point -- no upstream artifacts are required.
-
-**Optional:** If a site-feasibility-report is available (from predev-site-feasibility),
-the connectivity assessment will use location data and connectivity factor scoring
-to enrich the analysis. Otherwise, location context is gathered directly from the user.
-
 ## Analysis & Output
 
 ### Process
@@ -134,8 +138,7 @@ relies on location-specific carrier and fiber data gathered during discovery.
 4. Validate IX peering recommendations against actual IX participation requirements
 5. Ensure cost estimates include both construction NRC and ongoing monthly recurring costs
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-connectivity-assessment.md` -- Full connectivity report
 2. `<project-name>-connectivity-assessment.json` -- Structured data for downstream skills

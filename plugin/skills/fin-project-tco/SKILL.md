@@ -1,6 +1,12 @@
 ---
 name: fin-project-tco
 description: "Calculate Total Cost of Ownership for data center projects over 10/20 year horizons with CapEx/OpEx breakdown, tax incentive modeling, and NPV calculation. Use when estimating DC project costs, calculating TCO, modeling tax incentives (ITC, bonus depreciation, Opportunity Zones), comparing site economics, or preparing cost projections for investors. Trigger with \"TCO\", \"total cost of ownership\", \"DC project cost\", \"CapEx OpEx\", \"cost model\", \"how much will this data center cost?\", or \"NPV analysis\"."
+metadata:
+  version: "1.1"
+  category: fin
+  effort: high
+  inputs: [cooling-design-report, power-capacity-model]
+  outputs: [tco-model]
 ---
 
 # Total Cost of Ownership Model
@@ -8,6 +14,25 @@ description: "Calculate Total Cost of Ownership for data center projects over 10
 Calculate 10/20-year Total Cost of Ownership with detailed CapEx/OpEx breakdown,
 US federal and state tax incentive modeling, sensitivity analysis, and NPV calculation.
 The most reference-data-intensive skill in the library, consuming 4 reference files.
+
+## What I Need from Upstream
+
+**From power-capacity-model (eng-power-model):**
+- Total IT load (kW)
+- Total facility load (kW) including cooling and overhead
+- PUE (calculated)
+- Redundancy tier (affects CapEx for electrical infrastructure)
+- Phased build-out schedule with capacity per phase
+- Power infrastructure CapEx estimate (if available)
+
+**From cooling-design-report (eng-cooling-design):**
+- Cooling technology selected
+- Cooling infrastructure CapEx estimate
+- Annual water consumption estimate
+- PUE contribution from cooling systems
+
+If upstream data is not available, I will ask you for key values or use
+COST-BENCHMARKS.md regional defaults.
 
 ## Phase 1: Critical Discovery
 
@@ -89,25 +114,6 @@ If comparing multiple locations:
 2. Specify which variables to hold constant vs vary by site
 3. Rank sites by NPV, IRR, and payback period
 
-## What I Need from Upstream
-
-**From power-capacity-model (eng-power-model):**
-- Total IT load (kW)
-- Total facility load (kW) including cooling and overhead
-- PUE (calculated)
-- Redundancy tier (affects CapEx for electrical infrastructure)
-- Phased build-out schedule with capacity per phase
-- Power infrastructure CapEx estimate (if available)
-
-**From cooling-design-report (eng-cooling-design):**
-- Cooling technology selected
-- Cooling infrastructure CapEx estimate
-- Annual water consumption estimate
-- PUE contribution from cooling systems
-
-If upstream data is not available, I will ask you for key values or use
-COST-BENCHMARKS.md regional defaults.
-
 ## Facility Type Parameters
 
 | Parameter | Traditional | Hyperscale | Sovereign | Colo | Modular | Edge |
@@ -180,13 +186,12 @@ the sensitivity bounds.
 
 Load these files on demand -- do not read upfront:
 
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional construction $/MW and labor indices
-- [Power tariffs](../../references/POWER-TARIFFS.md) -- Industrial electricity tariffs by region
-- [US state incentives](../../references/US-STATE-INCENTIVES.md) -- State matching for incentive modeling
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- ITC, PTC, MACRS, 179D, bonus depreciation, OZ
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Regional construction $/MW and labor indices
+- [Power tariffs](references/POWER-TARIFFS.md) -- Industrial electricity tariffs by region
+- [US state incentives](references/US-STATE-INCENTIVES.md) -- State matching for incentive modeling
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- ITC, PTC, MACRS, 179D, bonus depreciation, OZ
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-tco-model.md`

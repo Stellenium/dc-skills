@@ -1,6 +1,11 @@
 ---
 name: bd-economic-impact
 description: "Quantified economic impact analysis using input-output multiplier methodology calculating direct, indirect, and induced effects of a DC project. Use when quantifying economic benefits of a DC, preparing impact studies for government stakeholders, calculating job creation and tax revenue impact, or justifying a data center project. Trigger with \"economic impact\", \"job creation\", \"tax revenue impact\", \"multiplier analysis\", \"economic benefits\", or \"how many jobs will this DC create?\"."
+metadata:
+  version: "1.1"
+  category: bd
+  inputs: [project-financial-model, site-feasibility-report]
+  outputs: [economic-impact-report]
 ---
 
 # Economic Impact Analysis
@@ -12,6 +17,23 @@ are provided; users can override any multiplier with project-specific or regiona
 
 This skill produces a presentation-ready economic impact report suitable for
 government proposals, community engagement, and incentive negotiations.
+
+## What I Need from Upstream
+
+**From site-feasibility-report (predev-site-feasibility):**
+- Project location and site details
+- Tax incentive preliminary assessment
+- Workforce availability scoring
+- Opportunity Zone eligibility
+
+**From project-financial-model (fin-project-model):**
+- Total CapEx and phasing
+- Annual OpEx breakdown
+- Revenue projections for tax modeling
+- Staffing plan and wage assumptions
+
+If upstream artifacts are not available, I will develop the economic
+impact model from discovery question inputs.
 
 ## Phase 1: Critical Discovery
 
@@ -86,28 +108,11 @@ If project is **International:**
 3. Is this project seeking DFI funding? (different multiplier expectations)
 4. What is the local currency and exchange rate assumptions?
 
-## What I Need from Upstream
-
-**From site-feasibility-report (predev-site-feasibility):**
-- Project location and site details
-- Tax incentive preliminary assessment
-- Workforce availability scoring
-- Opportunity Zone eligibility
-
-**From project-financial-model (fin-project-model):**
-- Total CapEx and phasing
-- Annual OpEx breakdown
-- Revenue projections for tax modeling
-- Staffing plan and wage assumptions
-
-If upstream artifacts are not available, I will develop the economic
-impact model from discovery question inputs.
-
 ## Reference Data
 
 Load on demand -- do not read upfront:
 
-- [US state incentives](../../references/US-STATE-INCENTIVES.md) -- State-specific tax incentive programs, thresholds, exemption values, and clawback provisions for WITH/WITHOUT incentive scenarios
+- [US state incentives](references/US-STATE-INCENTIVES.md) -- State-specific tax incentive programs, thresholds, exemption values, and clawback provisions for WITH/WITHOUT incentive scenarios
 
 ## Economic Impact Methodology
 
@@ -189,8 +194,7 @@ Beyond quantifiable economic metrics, document qualitative community benefits:
 - Infrastructure improvements funded by the developer (roads, utilities, water/sewer)
 - Sustainability commitments (renewable energy, water recycling, heat reuse)
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-economic-impact-report.md`

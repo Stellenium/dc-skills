@@ -1,7 +1,12 @@
 ---
 name: eng-brownfield-convert
 description: "Assess building-to-data-center conversion feasibility with weighted scoring across structural, power, cooling, and compliance factors. Use when evaluating whether an existing building can become a data center, assessing warehouse or industrial conversion potential, or scoring brownfield sites for DC conversion. Trigger with \"brownfield conversion\", \"building conversion\", \"convert to data center\", \"warehouse to DC\", \"adaptive reuse\", or \"can this building become a data center?\"."
-argument-hint: "<building-type>"
+metadata:
+  version: "1.1"
+  category: eng
+  effort: high
+  outputs: [brownfield-conversion-assessment]
+  argument-hint: "<building-type>"
 ---
 
 # Brownfield Conversion Feasibility Assessment
@@ -164,8 +169,8 @@ Each factor scoring below 3 includes a remediation cost estimate:
 
 Load these files on demand -- do not read upfront:
 
-- [Construction cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional construction costs, labor indices, and power cost benchmarks for remediation cost calibration
-- [Power tariffs](../../references/POWER-TARIFFS.md) -- Regional power costs for operational cost assessment
+- [Construction cost benchmarks](references/COST-BENCHMARKS.md) -- Regional construction costs, labor indices, and power cost benchmarks for remediation cost calibration
+- [Power tariffs](references/POWER-TARIFFS.md) -- Regional power costs for operational cost assessment
 
 ## Analysis & Output
 

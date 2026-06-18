@@ -2,13 +2,13 @@ description: Stellenium DC Skills evaluation suite
 prompts:
 - file://prompt.json
 providers:
-- id: anthropic:messages:claude-sonnet-4-20250514
+- id: anthropic:messages:claude-sonnet-4-6
   config:
     temperature: 0.0
     max_tokens: 8192
 defaultTest:
   options:
-    provider: anthropic:messages:claude-sonnet-4-20250514
+    provider: anthropic:messages:claude-sonnet-4-6
 tests:
 - description: bd-colo-business-model eval 1
   vars:

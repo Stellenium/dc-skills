@@ -1,7 +1,12 @@
 ---
 name: bd-national-compute
 description: "Develop national AI compute strategy for government ministries and development finance institutions with sovereign capacity modeling and phased buildout. Use when advising a government on national compute infrastructure, modeling sovereign AI capacity needs, planning national data center strategy, or preparing DFI funding proposals. Trigger with \"national compute\", \"sovereign AI\", \"national strategy\", \"government AI infrastructure\", \"DFI proposal\", or \"country-level compute planning\"."
-argument-hint: "<country>"
+metadata:
+  version: "1.1"
+  category: bd
+  inputs: [site-feasibility-report]
+  outputs: [national-compute-strategy]
+  argument-hint: "<country>"
 ---
 
 # National Compute Strategy
@@ -13,6 +18,17 @@ strategies and DFI funding requirements.
 
 Target audience: government planners, ministry of ICT officials, and DFI
 investment teams evaluating sovereign digital infrastructure investments.
+
+## What I Need from Upstream
+
+**From site-feasibility-report (predev-site-feasibility):**
+- Power availability and grid capacity at candidate sites
+- Climate data for cooling design
+- Regulatory environment summary
+- Fiber connectivity assessment
+
+If upstream artifact is not available, I will develop the national compute
+strategy from discovery questions and publicly available country data.
 
 ## Phase 1: Critical Discovery
 
@@ -94,23 +110,12 @@ If target workloads include **Government:**
 3. What security classification requirements exist? (classified vs unclassified workloads)
 4. What is the government IT procurement framework?
 
-## What I Need from Upstream
-
-**From site-feasibility-report (predev-site-feasibility):**
-- Power availability and grid capacity at candidate sites
-- Climate data for cooling design
-- Regulatory environment summary
-- Fiber connectivity assessment
-
-If upstream artifact is not available, I will develop the national compute
-strategy from discovery questions and publicly available country data.
-
 ## Reference Data
 
 Load on demand -- do not read upfront:
 
-- [DFI funding guide](../../references/DFI-FUNDING.md) -- DFI institution profiles, mandates, eligible countries, ticket sizes, and DC-relevant programs for funding strategy alignment
-- [GPU reference](../../references/GPU-REFERENCE.md) -- GPU TDP and performance data for compute-to-MW conversion
+- [DFI funding guide](references/DFI-FUNDING.md) -- DFI institution profiles, mandates, eligible countries, ticket sizes, and DC-relevant programs for funding strategy alignment
+- [GPU reference](references/GPU-REFERENCE.md) -- GPU TDP and performance data for compute-to-MW conversion
 
 ## Demand Modeling Methodology
 
@@ -222,8 +227,7 @@ Reference DFI-FUNDING.md for institution-specific alignment.
 - Reporting and monitoring framework
 - Local content and technology transfer commitments
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Strategy Document: `<country-name>-national-compute-strategy.md`

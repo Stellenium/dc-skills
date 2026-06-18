@@ -1,6 +1,12 @@
 ---
 name: fin-debt-sizing
 description: "Size debt capacity for data center projects using DSCR-based methodology with construction facility modeling, term loan sizing, and covenant structuring. Use when sizing debt for a DC, modeling construction financing, calculating debt service coverage, or structuring loan covenants for data center projects. Trigger with \"debt sizing\", \"DSCR\", \"construction financing\", \"term loan\", \"debt capacity\", \"loan sizing\", or \"how much debt can this DC support?\"."
+metadata:
+  version: "1.1"
+  category: fin
+  effort: high
+  inputs: [financial-model]
+  outputs: [debt-sizing-model]
 ---
 
 # Debt Sizing & Covenant Analysis
@@ -127,8 +133,8 @@ simplified assumptions based on facility type and capacity.
 
 Load these files on demand -- do not read upfront:
 
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional construction $/MW for project cost validation
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required financial disclaimer language
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Regional construction $/MW for project cost validation
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required financial disclaimer language
 
 ### Validation Loop
 
@@ -191,26 +197,7 @@ This skill produces two files:
 | Rate -100bps | [X.XXx] | [X.XXx] | [Pass] |
 
 #### 6. Disclaimers
-
----
-
-FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic
-analyses produced by this skill are for preliminary planning and evaluation
-purposes only. This is not investment advice, financial advice, or
-a recommendation to proceed with any transaction. Actual costs, revenues, and
-returns will vary based on market conditions, vendor negotiations, site-specific
-factors, and regulatory changes not modeled here.
-
-All financial outputs are presented as ranges where possible. Point estimates
-should be treated as order-of-magnitude guidance, not bankable figures. Users
-must engage qualified financial advisors, tax professionals, and legal counsel
-before making investment decisions based on these outputs.
-
-Sensitivity analyses are provided to illustrate the impact of key variable
-changes. They do not represent probabilistic forecasts or guarantee that
-outcomes will fall within the stated ranges.
-
----
+[See Disclaimer section below]
 
 ### JSON Sidecar
 
@@ -248,6 +235,28 @@ For deterministic debt sizing calculations, use the bundled script:
 - `scripts/debt-sizing.py` -- DSCR-based debt capacity with amortization schedule and covenant testing
 
 Requires: Python 3.11+ (stdlib only, no external dependencies)
+
+## Disclaimer
+
+---
+
+FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic
+analyses produced by this skill are for preliminary planning and evaluation
+purposes only. This is not investment advice, financial advice, or
+a recommendation to proceed with any transaction. Actual costs, revenues, and
+returns will vary based on market conditions, vendor negotiations, site-specific
+factors, and regulatory changes not modeled here.
+
+All financial outputs are presented as ranges where possible. Point estimates
+should be treated as order-of-magnitude guidance, not bankable figures. Users
+must engage qualified financial advisors, tax professionals, and legal counsel
+before making investment decisions based on these outputs.
+
+Sensitivity analyses are provided to illustrate the impact of key variable
+changes. They do not represent probabilistic forecasts or guarantee that
+outcomes will fall within the stated ranges.
+
+---
 
 ## Evaluations
 
