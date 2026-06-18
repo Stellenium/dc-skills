@@ -1,7 +1,13 @@
 ---
 name: eng-power-model
 description: "Model data center power capacity from utility feed to rack-level distribution with Tier I-IV redundancy and PUE calculations. Use when designing electrical distribution for a DC, sizing power infrastructure, calculating PUE, modeling N+1/2N redundancy configurations, or evaluating power capacity for new or expanded facilities. Trigger with \"power model\", \"electrical design\", \"PUE calculation\", \"power capacity\", \"redundancy design\", \"DC power distribution\", or \"how much power do I need?\"."
-argument-hint: "<IT-load-MW>"
+metadata:
+  version: "1.1"
+  category: eng
+  effort: high
+  inputs: [site-feasibility-report]
+  outputs: [power-capacity-model]
+  argument-hint: "<IT-load-MW>"
 ---
 
 # Power Capacity Model
@@ -135,8 +141,8 @@ If Phase 1 answer is **Brownfield**:
 
 Load these files on demand -- do not read upfront:
 
-- [GPU specifications](../../references/GPU-REFERENCE.md) -- Section: "Cooling Requirements by GPU" for per-rack power sizing by accelerator type
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Section: "North America Construction Costs" for regional $/MW capital estimates
+- [GPU specifications](references/GPU-REFERENCE.md) -- Section: "Cooling Requirements by GPU" for per-rack power sizing by accelerator type
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Section: "North America Construction Costs" for regional $/MW capital estimates
 
 ### Validation Loop
 

@@ -1,6 +1,11 @@
 ---
 name: predev-environmental
 description: "Produce an Environmental Impact Assessment scoping document for data center development with water rights analysis and permitting requirements. Use when assessing environmental impact of a DC build, evaluating water usage rights, preparing EIA documents, or understanding environmental permitting for data centers. Trigger with \"environmental impact\", \"EIA for data center\", \"water rights\", \"environmental assessment\", or \"DC environmental permitting\"."
+metadata:
+  version: "1.1"
+  category: predev
+  inputs: [site-feasibility-report]
+  outputs: [environmental-assessment]
 ---
 
 # Environmental Assessment

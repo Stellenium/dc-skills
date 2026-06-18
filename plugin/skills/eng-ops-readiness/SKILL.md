@@ -1,6 +1,11 @@
 ---
 name: eng-ops-readiness
 description: "Generate an operations readiness and handover plan for data center facilities with staffing models, SOPs, training programs, and Day 1 checklists. Use when preparing to operate a new DC, planning staffing for a data center, writing SOPs, or transitioning from construction to operations. Trigger with \"ops readiness\", \"operations handover\", \"DC staffing\", \"SOPs\", \"Day 1 checklist\", \"operations plan\", or \"ready to operate\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [commissioning-plan]
+  outputs: [ops-readiness-plan]
 ---
 
 # Operations Readiness Plan

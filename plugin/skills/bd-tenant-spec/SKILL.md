@@ -1,6 +1,10 @@
 ---
 name: bd-tenant-spec
 description: "Discover tenant requirements through structured questionnaire covering power density, cooling, connectivity, SLA, and compliance needs. Use when onboarding a new colo tenant, gathering requirements from a prospective customer, or documenting what a tenant needs from a data center facility. Trigger with \"tenant spec\", \"tenant requirements\", \"colo tenant\", \"customer requirements\", \"onboarding questionnaire\", or \"what does the tenant need?\"."
+metadata:
+  version: "1.1"
+  category: bd
+  outputs: [tenant-requirements]
 ---
 
 # Tenant Requirements Discovery
@@ -13,9 +17,17 @@ or leasing team collecting information to size, configure, and price a deploymen
 The output is a structured tenant requirements document with conflict analysis
 and resource estimates that feeds into engineering and procurement workflows.
 
-## Phase 1: Tenant Questionnaire
+## What I Need from Upstream
 
-> These questions are asked to the tenant by the DC operator.
+This skill is independent -- no upstream artifacts required. The user is the
+DC operator; the "upstream" is the tenant being interviewed.
+
+If the operator has existing facility specifications, provide them as context
+for matching tenant requirements against available inventory.
+
+## Phase 1: Critical Discovery
+
+> Tenant questionnaire — these questions are asked to the tenant by the DC operator.
 > More questions than typical skills because the questionnaire IS the skill.
 
 **Workload & Capacity:**
@@ -111,9 +123,9 @@ and resource estimates that feeds into engineering and procurement workflows.
     - Disaster recovery distance from primary site (minimum miles)
     - Climate / natural disaster avoidance (hurricane, earthquake, flood zones)
 
-## Phase 2: Workload-Specific Refinement
+## Phase 2: Context Refinement
 
-> Based on workload type, gather deeper technical detail.
+> Workload-specific refinement — based on workload type, gather deeper technical detail.
 
 ### AI/ML Training Path
 
@@ -167,16 +179,7 @@ Based on questionnaire responses, estimate:
 4. **Connectivity:** Number of cross-connects, required carriers, IX access
 5. **Timeline:** Deployment feasibility given current facility availability
 
-## What I Need from Upstream
-
-This skill is independent -- no upstream artifacts required. The user is the
-DC operator; the "upstream" is the tenant being interviewed.
-
-If the operator has existing facility specifications, provide them as context
-for matching tenant requirements against available inventory.
-
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Requirements Document: `<tenant-name>-tenant-requirements.md`

@@ -1,7 +1,11 @@
 ---
 name: fin-investor-memo
 description: "Generate an investment memorandum adapted to investor type (VC, PE/infrastructure, sovereign wealth, DFI) with tailored metrics and narrative. Use when preparing materials for DC investors, writing an investment memo, pitching a data center project, or tailoring the story for different investor profiles. Trigger with \"investor memo\", \"investment memorandum\", \"pitch to investors\", \"DC investment case\", \"fundraising materials\", or \"investor presentation\"."
-argument-hint: "<investor-type>"
+metadata:
+  version: "1.1"
+  category: fin
+  outputs: [investor-memo]
+  argument-hint: "<investor-type>"
 ---
 
 # Investor Memorandum
@@ -11,6 +15,22 @@ Each investor type receives a structurally different memo emphasizing the metric
 tone, and framing that align with their investment thesis. Consumes upstream financial
 model for quantitative inputs and FEDERAL-TAX-GUIDE.md / DFI-FUNDING.md for
 tax benefit and development finance positioning.
+
+## What I Need from Upstream
+
+This skill benefits from upstream artifacts but can operate independently.
+
+**If project-financial-model is available (from fin-project-model):**
+- Revenue projections, EBITDA waterfall, IRR/NPV/MOIC
+- Capital structure and debt terms
+- DSCR analysis and covenant compliance
+- Sensitivity analysis outputs
+
+**If site-feasibility-report is available (from predev-site-feasibility):**
+- Location analysis and competitive positioning
+- Power availability and infrastructure assessment
+- Regulatory and zoning status
+- Market demand indicators
 
 ## Phase 1: Critical Discovery
 
@@ -106,22 +126,6 @@ If investor type is **Sovereign Wealth Fund**:
 5. Sovereign compute / national AI alignment?
 6. Portfolio correlation considerations?
 
-## What I Need from Upstream
-
-This skill benefits from upstream artifacts but can operate independently.
-
-**If project-financial-model is available (from fin-project-model):**
-- Revenue projections, EBITDA waterfall, IRR/NPV/MOIC
-- Capital structure and debt terms
-- DSCR analysis and covenant compliance
-- Sensitivity analysis outputs
-
-**If site-feasibility-report is available (from predev-site-feasibility):**
-- Location analysis and competitive positioning
-- Power availability and infrastructure assessment
-- Regulatory and zoning status
-- Market demand indicators
-
 ## Analysis & Output
 
 ### Process
@@ -181,9 +185,9 @@ This skill benefits from upstream artifacts but can operate independently.
 
 Load these files on demand -- do not read upfront:
 
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- ITC/PTC, MACRS, Section 179D for tax benefit structuring (PE/infra memos)
-- [DFI funding](../../references/DFI-FUNDING.md) -- Institution profiles, eligibility criteria, strategic priorities (DFI memos)
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- ITC/PTC, MACRS, Section 179D for tax benefit structuring (PE/infra memos)
+- [DFI funding](references/DFI-FUNDING.md) -- Institution profiles, eligibility criteria, strategic priorities (DFI memos)
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
 
 ### Facility Type Parameters
 
@@ -194,8 +198,7 @@ Load these files on demand -- do not read upfront:
 | Key selling point | Yield | Scale, contracts | Strategic | Growth | Speed | Ubiquity |
 | Exit mechanism | Trade sale | REIT/secondary | Government buyback | IPO/trade sale | Aggregation | Portfolio sale |
 
-## Output Template
-
+## Output
 This skill produces a polished investor memo document and a JSON sidecar:
 1. `<project-name>-investor-memo.md` -- Submission-ready memo
 2. `<project-name>-investor-memo.json` -- Structured data for downstream skills
@@ -254,7 +257,7 @@ Sensitivity analyses are provided to illustrate the impact of key variable
 changes. They do not represent probabilistic forecasts or guarantee that
 outcomes will fall within the stated ranges.
 
-See [Disclaimer Framework](../../references/DISCLAIMER-FRAMEWORK.md) for full terms.
+See [Disclaimer Framework](references/DISCLAIMER-FRAMEWORK.md) for full terms.
 
 ---
 

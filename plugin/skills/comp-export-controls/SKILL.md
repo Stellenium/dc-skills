@@ -1,7 +1,11 @@
 ---
 name: comp-export-controls
 description: "Assess GPU import/export compliance for data center projects covering EAR, ITAR, dual-use regulations, and country-specific restrictions. Use when importing GPUs internationally, evaluating export control risk for AI hardware, navigating chip export restrictions, or assessing dual-use technology compliance. Trigger with \"export controls\", \"GPU import\", \"EAR compliance\", \"chip export restrictions\", \"ITAR\", \"dual-use\", or \"can I export these GPUs?\"."
-argument-hint: "<destination-country>"
+metadata:
+  version: "1.1"
+  category: comp
+  outputs: [export-control-assessment]
+  argument-hint: "<destination-country>"
 ---
 
 # Export Controls Compliance Assessment
@@ -10,6 +14,16 @@ Assess GPU import/export compliance and technology transfer controls for data ce
 projects. Covers EAR classification, ITAR screening, Wassenaar dual-use analysis,
 OFAC/EU sanctions screening, deemed export analysis for foreign national access, and
 end-use monitoring program design. Consumes REGULATORY-MATRIX.md for country data.
+
+## What I Need from Upstream
+
+This skill can be invoked independently.
+
+**If sovereignty-assessment is available (from comp-sovereignty):**
+- Jurisdiction analysis and applicable regulatory frameworks
+- Foreign ownership structure assessment
+- Data classification level
+- Cross-border transfer requirements
 
 ## Phase 1: Critical Discovery
 
@@ -93,16 +107,6 @@ If destination includes countries in Groups D:1-D:5 or E:1-E:2:
 3. EU consolidated sanctions list checked?
 4. Any pending or prior voluntary self-disclosures?
 
-## What I Need from Upstream
-
-This skill can be invoked independently.
-
-**If sovereignty-assessment is available (from comp-sovereignty):**
-- Jurisdiction analysis and applicable regulatory frameworks
-- Foreign ownership structure assessment
-- Data classification level
-- Cross-border transfer requirements
-
 ## Analysis & Output
 
 ### Process
@@ -144,8 +148,8 @@ United States (or other origin country). Key rules:
 
 Load these files on demand -- do not read upfront:
 
-- [Regulatory matrix](../../references/REGULATORY-MATRIX.md) -- Country-specific export control frameworks, sanctions status, and trade restrictions
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
+- [Regulatory matrix](references/REGULATORY-MATRIX.md) -- Country-specific export control frameworks, sanctions status, and trade restrictions
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required disclaimer language
 
 ### Facility Type Parameters
 
@@ -157,8 +161,7 @@ Load these files on demand -- do not read upfront:
 | Technology transfer sensitivity | Low | High | Very High | Medium | Medium | Low |
 | Typical ECCN items | None | GPUs, networking | GPUs, crypto | Mixed | GPUs | Limited |
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-export-control-assessment.md` -- Full report
 2. `<project-name>-export-control-assessment.json` -- Structured data
@@ -273,7 +276,7 @@ Where jurisdiction-specific caveats are noted, they highlight known areas of
 regulatory complexity or recent change. Absence of a caveat does not imply
 regulatory simplicity or stability.
 
-See [Disclaimer Framework](../../references/DISCLAIMER-FRAMEWORK.md) for full terms.
+See [Disclaimer Framework](references/DISCLAIMER-FRAMEWORK.md) for full terms.
 
 ---
 

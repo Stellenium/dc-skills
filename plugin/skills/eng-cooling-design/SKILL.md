@@ -1,6 +1,12 @@
 ---
 name: eng-cooling-design
 description: "Design data center cooling systems covering all 14 cooling technologies with climate analysis, ASHRAE TC 9.9 compliance, and technology selection. Use when selecting cooling technology for a DC, designing liquid cooling systems, evaluating free cooling potential, sizing cooling infrastructure, or comparing air vs liquid cooling for GPU workloads. Trigger with \"cooling design\", \"liquid cooling\", \"ASHRAE compliance\", \"cooling technology\", \"free cooling\", \"heat rejection\", or \"how to cool a data center\"."
+metadata:
+  version: "1.1"
+  category: eng
+  effort: high
+  inputs: [power-capacity-model]
+  outputs: [cooling-design-report]
 ---
 
 # Cooling System Design
@@ -148,7 +154,7 @@ technology are in [cooling-technologies.md](references/cooling-technologies.md) 
 
 Load these files on demand -- do not read upfront:
 
-- [GPU specifications](../../references/GPU-REFERENCE.md) -- Section: "Cooling Requirements by GPU" for per-accelerator thermal matrix and mandatory liquid cooling thresholds
+- [GPU specifications](references/GPU-REFERENCE.md) -- Section: "Cooling Requirements by GPU" for per-accelerator thermal matrix and mandatory liquid cooling thresholds
 - [Cooling technologies](references/cooling-technologies.md) -- All 14 technologies with specifications, pros/cons, and best-for scenarios
 
 ## Analysis & Output

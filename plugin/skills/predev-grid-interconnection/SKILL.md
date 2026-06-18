@@ -1,7 +1,12 @@
 ---
 name: predev-grid-interconnection
 description: "Assess utility grid interconnection for data center development including queue position, application process, timeline, and cost modeling. Use when connecting a DC to the grid, evaluating utility power availability, navigating interconnection queues, or estimating grid connection costs and timelines. Trigger with \"grid interconnection\", \"utility connection\", \"power interconnection\", \"grid queue\", or \"utility power for data center\"."
-argument-hint: "<utility-territory or site>"
+metadata:
+  version: "1.1"
+  category: predev
+  inputs: [site-feasibility-report]
+  outputs: [grid-interconnection-assessment]
+  argument-hint: "<utility-territory or site>"
 ---
 
 # Grid Interconnection Assessment
@@ -132,7 +137,7 @@ and utility territory, or use publicly available ISO queue data.
 
 Load these files on demand -- do not read upfront:
 
-- [Industrial power tariffs](../../references/POWER-TARIFFS.md) -- Section matching target region for grid tariff comparison and cost context
+- [Industrial power tariffs](references/POWER-TARIFFS.md) -- Section matching target region for grid tariff comparison and cost context
 
 ### Quality Check
 

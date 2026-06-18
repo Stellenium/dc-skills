@@ -10,8 +10,8 @@
     {
       "name": "stellenium-dc-skills",
       "source": "./plugin",
-      "description": "50 skills covering site feasibility, power modeling, cooling design, GPU cluster planning, compliance, procurement, finance, and business development from predevelopment through operations handoff.",
-      "version": "1.0.1",
+      "description": "50 portable, open-standard Agent Skills covering site feasibility, power modeling, cooling design, GPU cluster planning, compliance, procurement, finance, and business development from predevelopment through operations handoff.",
+      "version": "1.1.0",
       "author": {
         "name": "Stellenium Corporation"
       }

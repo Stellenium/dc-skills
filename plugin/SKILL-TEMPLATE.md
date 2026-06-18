@@ -31,29 +31,29 @@ description: >
   "size electrical infrastructure", "calculate PUE", or "model redundancy configuration".
   Produces component-level power chain analysis with Tier I-IV redundancy modeling
   and PUE calculations consumed by cooling design and TCO skills.
-# <!-- TEMPLATE: Replace with your skill's description. Must include at least one
-#      "Use when..." clause and a "Trigger with..." clause with 2-3 quoted example
-#      phrases (like "design power distribution", "calculate X", etc.). Cowork uses
-#      these to match user intent. Include key outputs at the end. Max 1024 characters. -->
-argument-hint: "<power-scenario>"
-# <!-- TEMPLATE: Optional. Brief hint for single-argument skills (e.g., "<project-name>",
-#      "<financial-scenario>"). Omit if skill requires multi-turn discovery. -->
+# <!-- TEMPLATE: Replace with your skill's description. Third-person voice. Must include at
+#      least one "Use when..." clause and a "Trigger with..." clause with 2-3 quoted example
+#      phrases (like "design power distribution", "calculate X", etc.). Tools use these to
+#      match user intent. Include key outputs at the end. Max 1024 characters. -->
 metadata:
-  author: stellenium
-  version: "1.0"
+  version: "1.1"
+  category: eng
+  # <!-- TEMPLATE: One of predev | eng | comp | proc | fin | bd | wizard (match the name prefix). -->
   effort: high
-  # <!-- TEMPLATE: Set to "high" for compute-heavy skills that benefit from
-  #      calculation scripts and validation loops. Omit for standard skills. -->
-  tags: [data-center, engineering, power, electrical]
-  # <!-- TEMPLATE: Replace with domain keywords for discovery. -->
+  # <!-- TEMPLATE: Set to "high" for compute-heavy, script-bearing skills. Omit otherwise. -->
   inputs: [site-feasibility-report]
-  # <!-- TEMPLATE: List upstream artifact types this skill consumes.
-  #      Use artifact type names, not file paths. Omit if no upstream dependency. -->
+  # <!-- TEMPLATE: Upstream artifact types this skill consumes (names, not file paths).
+  #      Omit if no upstream dependency. -->
   outputs: [power-capacity-model]
-  # <!-- TEMPLATE: List artifact types this skill produces.
-  #      Downstream skills reference these in their inputs. -->
+  # <!-- TEMPLATE: Artifact types this skill produces. Downstream skills reference these in inputs. -->
+  argument-hint: "<power-scenario>"
+  # <!-- TEMPLATE: Optional. Brief hint for single-argument skills (e.g., "<project-name>").
+  #      Omit if the skill requires multi-turn discovery. -->
 ---
 ```
+
+Top-level frontmatter is **`name` + `description` only** (open-spec minimal contract). Everything
+else — `version`, `category`, `effort`, `inputs`, `outputs`, `argument-hint` — goes under `metadata`.
 
 ---
 

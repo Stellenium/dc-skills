@@ -1,6 +1,11 @@
 ---
 name: predev-project-narrative
 description: "Generate a polished 2-3 page concept paper synthesizing feasibility and market data into a compelling project narrative. Use when preparing a data center project summary for stakeholders, writing a concept paper for investors, or creating a project narrative that tells the story of why this DC should be built. Trigger with \"project narrative\", \"concept paper\", \"DC project summary\", \"tell the story of this project\", or \"project pitch document\"."
+metadata:
+  version: "1.1"
+  category: predev
+  inputs: [market-study, site-feasibility-report]
+  outputs: [project-narrative]
 ---
 
 # Project Narrative

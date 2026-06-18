@@ -1,6 +1,11 @@
 ---
 name: bd-partnership-proposal
 description: "Generate a partnership or joint venture proposal with strategic rationale, contribution framework, governance structure, and exit mechanisms. Use when proposing a DC joint venture, structuring a partnership agreement, defining contribution frameworks, or writing a partnership pitch for a data center project. Trigger with \"partnership proposal\", \"joint venture\", \"JV proposal\", \"DC partnership\", \"contribution framework\", or \"propose a joint venture\"."
+metadata:
+  version: "1.1"
+  category: bd
+  inputs: [project-financial-model, site-feasibility-report]
+  outputs: [partnership-proposal]
 ---
 
 # Partnership & JV Proposal Generator
@@ -12,6 +17,23 @@ submission-ready proposal.
 
 This skill produces a polished narrative document, not a data table.
 The proposal IS the deliverable.
+
+## What I Need from Upstream
+
+**From site-feasibility-report (predev-site-feasibility):**
+- Project location and site characteristics
+- Utility availability and capacity
+- Regulatory environment summary
+- Market attractiveness scoring
+
+**From project-financial-model (fin-project-model):**
+- Total project cost and phasing
+- Revenue projections and return metrics
+- Capital structure assumptions
+- Sensitivity analysis results
+
+If upstream artifacts are not available, I will gather project details
+directly through discovery questions.
 
 ## Phase 1: Critical Discovery
 
@@ -106,23 +128,6 @@ If partner type is **Government/Sovereign:**
 4. What sovereignty protections are required? (data residency, ownership restrictions, technology transfer)
 5. What dispute resolution mechanism is acceptable? (local courts, international arbitration, treaty protection)
 
-## What I Need from Upstream
-
-**From site-feasibility-report (predev-site-feasibility):**
-- Project location and site characteristics
-- Utility availability and capacity
-- Regulatory environment summary
-- Market attractiveness scoring
-
-**From project-financial-model (fin-project-model):**
-- Total project cost and phasing
-- Revenue projections and return metrics
-- Capital structure assumptions
-- Sensitivity analysis results
-
-If upstream artifacts are not available, I will gather project details
-directly through discovery questions.
-
 ## Partner Type Analysis
 
 ### Technology Partner Proposal
@@ -182,8 +187,7 @@ Every proposal includes a structured term sheet with the following fields:
 | **Dispute Resolution** | Governing law, arbitration, deadlock mechanism |
 | **Conditions Precedent** | Regulatory approvals, financing, permits |
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Narrative Document: `<project-name>-partnership-proposal.md`

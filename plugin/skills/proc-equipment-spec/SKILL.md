@@ -1,7 +1,12 @@
 ---
 name: proc-equipment-spec
 description: "Generate detailed equipment specifications for data center procurement with performance requirements, compliance standards, and acceptance criteria. Use when writing equipment specs, specifying DC hardware requirements, preparing procurement specifications, or defining acceptance criteria for data center equipment. Trigger with \"equipment spec\", \"hardware specification\", \"procurement spec\", \"equipment requirements\", \"DC equipment\", or \"specify data center hardware\"."
-argument-hint: "<equipment-category>"
+metadata:
+  version: "1.1"
+  category: proc
+  inputs: [cooling-design-report, power-capacity-model]
+  outputs: [equipment-specifications]
+  argument-hint: "<equipment-category>"
 ---
 
 # Equipment Specification Generator
@@ -9,6 +14,24 @@ argument-hint: "<equipment-category>"
 Generate vendor-neutral performance specifications for data center equipment categories.
 Produces specification documents suitable for competitive procurement -- quantitative
 performance targets replace brand-specific language to ensure fair bidding.
+
+## What I Need from Upstream
+
+**From power-capacity-model (eng-power-model):**
+- Utility feed voltage and capacity
+- UPS configuration and capacity per module
+- PDU/RPP distribution architecture
+- Redundancy tier and configuration (N, N+1, 2N)
+- Generator sizing and runtime requirements
+
+**From cooling-design-report (eng-cooling-design):**
+- Cooling technology selection and capacity
+- Equipment list with sizing (chillers, CRAHs, CDUs)
+- Water consumption requirements
+- Design temperatures (supply/return)
+
+If upstream artifacts are not available, I will ask you for the technical
+requirements or generate specifications with [TO BE CONFIRMED] placeholders.
 
 ## Phase 1: Critical Discovery
 
@@ -86,24 +109,6 @@ If racks, cabling, or security equipment is selected:
 2. Floor loading capacity? (psf -- determines rack weight limits)
 3. Security clearance level? (unclassified, CUI, classified, SCIF)
 
-## What I Need from Upstream
-
-**From power-capacity-model (eng-power-model):**
-- Utility feed voltage and capacity
-- UPS configuration and capacity per module
-- PDU/RPP distribution architecture
-- Redundancy tier and configuration (N, N+1, 2N)
-- Generator sizing and runtime requirements
-
-**From cooling-design-report (eng-cooling-design):**
-- Cooling technology selection and capacity
-- Equipment list with sizing (chillers, CRAHs, CDUs)
-- Water consumption requirements
-- Design temperatures (supply/return)
-
-If upstream artifacts are not available, I will ask you for the technical
-requirements or generate specifications with [TO BE CONFIRMED] placeholders.
-
 ## Facility Type Parameters
 
 | Parameter | Traditional | Hyperscale | Sovereign | Colo | Modular | Edge |
@@ -164,10 +169,9 @@ For each selected equipment category, generate a specification sheet containing:
 
 Load on demand -- do not read upfront:
 
-- [Cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional equipment cost ranges for specification reasonableness check
+- [Cost benchmarks](references/COST-BENCHMARKS.md) -- Regional equipment cost ranges for specification reasonableness check
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-equipment-specifications.md`

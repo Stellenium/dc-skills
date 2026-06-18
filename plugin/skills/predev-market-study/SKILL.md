@@ -1,7 +1,11 @@
 ---
 name: predev-market-study
 description: "Analyze data center market supply and demand for a target geography with inventory, absorption rates, pricing, and competitive landscape. Use when evaluating DC market conditions, sizing demand in a region, preparing market justification for investors, or answering \"is there demand for a data center here?\". Trigger with \"data center market study\", \"DC market analysis\", \"demand for data centers in [region]\", \"market supply and demand\", or \"competitive landscape\"."
-argument-hint: "<target-geography>"
+metadata:
+  version: "1.1"
+  category: predev
+  outputs: [market-study]
+  argument-hint: "<target-geography>"
 ---
 
 # Data Center Market Study
@@ -10,6 +14,17 @@ Analyze data center market supply, demand, absorption, pricing, and anchor tenan
 opportunities for a target geography. Consumes upstream site feasibility report for
 location context and cost benchmarks. Produces a market study consumed by project
 narrative and financial modeling skills.
+
+## What I Need from Upstream
+
+**site-feasibility-report** (from predev-site-feasibility):
+- Location and geographic context
+- Power availability and cost (for supply constraint analysis)
+- Tax incentive data (affects competitive positioning)
+- Connectivity assessment (affects market attractiveness)
+
+**Fallback:** If no upstream artifact is available, gather location, power, and cost
+context directly from the user during Phase 1 discovery.
 
 ## Phase 1: Critical Discovery
 
@@ -97,17 +112,6 @@ If Phase 1 answer is **Brownfield**:
 - Security clearance requirements impacting market size?
 - Mandatory in-country data residency driving demand?
 
-## What I Need from Upstream
-
-**site-feasibility-report** (from predev-site-feasibility):
-- Location and geographic context
-- Power availability and cost (for supply constraint analysis)
-- Tax incentive data (affects competitive positioning)
-- Connectivity assessment (affects market attractiveness)
-
-**Fallback:** If no upstream artifact is available, gather location, power, and cost
-context directly from the user during Phase 1 discovery.
-
 ## Analysis & Output
 
 ### Process
@@ -124,8 +128,8 @@ context directly from the user during Phase 1 discovery.
 
 Load these files on demand -- do not read upfront:
 
-- [Construction cost benchmarks](../../references/COST-BENCHMARKS.md) -- Regional $/MW for development cost context
-- [Industrial power tariffs](../../references/POWER-TARIFFS.md) -- Regional power costs affecting market attractiveness
+- [Construction cost benchmarks](references/COST-BENCHMARKS.md) -- Regional $/MW for development cost context
+- [Industrial power tariffs](references/POWER-TARIFFS.md) -- Regional power costs affecting market attractiveness
 
 ### Quality Check
 
@@ -135,8 +139,7 @@ Load these files on demand -- do not read upfront:
 4. Validate demand projections against at least 2 independent growth estimates
 5. Ensure anchor tenant analysis reflects actual publicly announced capacity needs, not speculation
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-market-study.md` -- Full market study report
 2. `<project-name>-market-study.json` -- Structured data for downstream skills

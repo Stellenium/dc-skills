@@ -1,6 +1,11 @@
 ---
 name: eng-commissioning
 description: "Generate Level 1-5 commissioning and Integrated Systems Testing (IST) plans for data centers with test scripts, acceptance criteria, and punch list tracking. Use when planning DC commissioning, writing test procedures, preparing for IST, or developing acceptance criteria for data center handover. Trigger with \"commissioning\", \"IST\", \"integrated systems testing\", \"commissioning plan\", \"Level 5 testing\", or \"data center handover testing\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [power-capacity-model]
+  outputs: [commissioning-plan]
 ---
 
 # Commissioning & Integrated Systems Testing

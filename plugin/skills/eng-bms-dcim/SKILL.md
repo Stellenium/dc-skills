@@ -1,6 +1,11 @@
 ---
 name: eng-bms-dcim
 description: "Design BMS and DCIM architecture covering sensor strategy, alarm hierarchy, integration points, and capacity management dashboards. Use when planning building management systems, selecting DCIM platforms, designing monitoring infrastructure, or integrating BMS with DCIM for a data center. Trigger with \"BMS\", \"DCIM\", \"building management\", \"monitoring\", \"sensor strategy\", \"capacity management\", or \"data center infrastructure management\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [power-capacity-model]
+  outputs: [bms-dcim-architecture]
 ---
 
 # BMS/DCIM Architecture

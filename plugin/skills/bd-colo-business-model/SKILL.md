@@ -1,6 +1,10 @@
 ---
 name: bd-colo-business-model
 description: "Develop a colocation business model with pricing calculator by tier and product type, occupancy ramp projections, and revenue waterfall. Use when building a colo business case, designing pricing tiers, modeling occupancy ramps, or evaluating the commercial viability of a colocation facility. Trigger with \"colo business model\", \"colocation pricing\", \"colo revenue model\", \"occupancy ramp\", \"colo business case\", or \"is this colo viable?\"."
+metadata:
+  version: "1.1"
+  category: bd
+  outputs: [colo-business-model]
 ---
 
 # Colocation Business Model
@@ -211,10 +215,9 @@ Pre-leased wholesale capacity counts as Day 1 occupancy -- adjust ramp according
 
 Load on demand -- do not read upfront:
 
-- [SLA benchmarks](../../references/SLA-BENCHMARKS.md) -- Tier-based availability targets and credit structures for SLA-based pricing differentiation
+- [SLA benchmarks](references/SLA-BENCHMARKS.md) -- Tier-based availability targets and credit structures for SLA-based pricing differentiation
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Summary Report: `<project-name>-colo-business-model.md`

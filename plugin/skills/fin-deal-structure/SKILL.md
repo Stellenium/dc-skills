@@ -1,6 +1,12 @@
 ---
 name: fin-deal-structure
 description: "Structure data center investment deals with SPV design, tax optimization stacking (Opportunity Zones, ITC, bonus depreciation), and waterfall modeling. Use when structuring a DC investment, designing SPV/holding entities, modeling promote and waterfall structures, or stacking tax incentives for a data center deal. Trigger with \"deal structure\", \"SPV\", \"tax optimization\", \"waterfall\", \"promote structure\", \"Opportunity Zone\", or \"how to structure a DC deal\"."
+metadata:
+  version: "1.1"
+  category: fin
+  effort: high
+  inputs: [financial-model]
+  outputs: [deal-structure]
 ---
 
 # Deal Structure & Tax Optimization
@@ -137,9 +143,9 @@ simplified assumptions based on facility type and capacity.
 
 Load these files on demand -- do not read upfront:
 
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- ITC, OZ, MACRS, Section 179D, cost segregation, bonus depreciation, tax equity structures
-- [US state incentives](../../references/US-STATE-INCENTIVES.md) -- State-level tax benefits, sales tax exemptions, PILOT programs
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required financial and tax disclaimer language
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- ITC, OZ, MACRS, Section 179D, cost segregation, bonus depreciation, tax equity structures
+- [US state incentives](references/US-STATE-INCENTIVES.md) -- State-level tax benefits, sales tax exemptions, PILOT programs
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required financial and tax disclaimer language
 
 ### Validation Loop
 
@@ -209,39 +215,7 @@ Holding Co (Delaware LLC)
 | REIT conversion | [$X M] | [REIT treatment] | [$X M] | [X%] |
 
 #### 6. Disclaimers
-
----
-
-FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic
-analyses produced by this skill are for preliminary planning and evaluation
-purposes only. This is not investment advice, financial advice, or
-a recommendation to proceed with any transaction. Actual costs, revenues, and
-returns will vary based on market conditions, vendor negotiations, site-specific
-factors, and regulatory changes not modeled here.
-
-All financial outputs are presented as ranges where possible. Point estimates
-should be treated as order-of-magnitude guidance, not bankable figures. Users
-must engage qualified financial advisors, tax professionals, and legal counsel
-before making investment decisions based on these outputs.
-
-Sensitivity analyses are provided to illustrate the impact of key variable
-changes. They do not represent probabilistic forecasts or guarantee that
-outcomes will fall within the stated ranges.
-
----
-
-TAX DISCLAIMER: Tax incentive calculations (ITC, PTC, MACRS, Section 179D,
-Opportunity Zones, cost segregation, bonus depreciation) are estimates based
-on current tax law as of the reference data publication date. Tax law is
-subject to legislative change, IRS guidance updates, and judicial
-interpretation.
-
-Tax benefits modeled here assume qualification criteria are met. Actual
-qualification depends on project-specific facts reviewed by a qualified tax
-advisor. Do not rely on these estimates for tax planning, tax filing, or
-investment structuring without professional tax counsel.
-
----
+[See Disclaimer section below]
 
 ### JSON Sidecar
 
@@ -276,6 +250,41 @@ For deterministic deal structure calculations, use the bundled script:
 - `scripts/deal-structure.py` -- SPV structure, tax optimization stacking, waterfall distribution, and exit modeling
 
 Requires: Python 3.11+ (stdlib only, no external dependencies)
+
+## Disclaimer
+
+---
+
+FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic
+analyses produced by this skill are for preliminary planning and evaluation
+purposes only. This is not investment advice, financial advice, or
+a recommendation to proceed with any transaction. Actual costs, revenues, and
+returns will vary based on market conditions, vendor negotiations, site-specific
+factors, and regulatory changes not modeled here.
+
+All financial outputs are presented as ranges where possible. Point estimates
+should be treated as order-of-magnitude guidance, not bankable figures. Users
+must engage qualified financial advisors, tax professionals, and legal counsel
+before making investment decisions based on these outputs.
+
+Sensitivity analyses are provided to illustrate the impact of key variable
+changes. They do not represent probabilistic forecasts or guarantee that
+outcomes will fall within the stated ranges.
+
+---
+
+TAX DISCLAIMER: Tax incentive calculations (ITC, PTC, MACRS, Section 179D,
+Opportunity Zones, cost segregation, bonus depreciation) are estimates based
+on current tax law as of the reference data publication date. Tax law is
+subject to legislative change, IRS guidance updates, and judicial
+interpretation.
+
+Tax benefits modeled here assume qualification criteria are met. Actual
+qualification depends on project-specific facts reviewed by a qualified tax
+advisor. Do not rely on these estimates for tax planning, tax filing, or
+investment structuring without professional tax counsel.
+
+---
 
 ## Evaluations
 

@@ -1,7 +1,11 @@
 ---
 name: predev-site-feasibility
 description: "Evaluate data center site feasibility with weighted multi-factor scoring producing GO, CONDITIONAL, or NO-GO recommendations. Use when screening potential DC sites, comparing multiple locations, performing site due diligence, or assessing power, fiber, water, climate, seismic, tax incentive, and zoning factors for a data center. Trigger with \"is this site good for a data center?\", \"site feasibility\", \"compare DC sites\", \"site selection\", or \"evaluate this location for a DC\"."
-argument-hint: "<site-address or region>"
+metadata:
+  version: "1.1"
+  category: predev
+  outputs: [site-feasibility-report]
+  argument-hint: "<site-address or region>"
 ---
 
 # Site Feasibility Assessment
@@ -10,6 +14,13 @@ Evaluate data center site feasibility across 9 weighted factors producing a GO, 
 or NO-GO recommendation with confidence scoring. Supports multi-site comparison for up to
 5 candidate locations. Consumes shared reference data for tax incentives, power tariffs,
 and construction cost benchmarks.
+
+## What I Need from Upstream
+
+This skill is the entry point of the chain -- no upstream artifacts required.
+
+If the user has existing reports, market studies, or site data, provide them as context
+for richer analysis. The skill will incorporate any available information.
 
 ## Phase 1: Critical Discovery
 
@@ -98,13 +109,6 @@ If Phase 1 answer is **Brownfield**:
 - Unmanned operation required?
 - Containerized/modular deployment preference?
 
-## What I Need from Upstream
-
-This skill is the entry point of the chain -- no upstream artifacts required.
-
-If the user has existing reports, market studies, or site data, provide them as context
-for richer analysis. The skill will incorporate any available information.
-
 ## Analysis & Output
 
 ### Process
@@ -149,10 +153,10 @@ weighted average. Document the blocking factor and required mitigation.
 
 Load these files on demand -- do not read upfront:
 
-- [US state tax incentives](../../references/US-STATE-INCENTIVES.md) -- Section matching candidate state for tax incentive scoring
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- Section: "Opportunity Zones" for OZ eligibility check
-- [Construction cost benchmarks](../../references/COST-BENCHMARKS.md) -- Section matching region for construction cost context
-- [Industrial power tariffs](../../references/POWER-TARIFFS.md) -- Section matching region for power cost scoring
+- [US state tax incentives](references/US-STATE-INCENTIVES.md) -- Section matching candidate state for tax incentive scoring
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- Section: "Opportunity Zones" for OZ eligibility check
+- [Construction cost benchmarks](references/COST-BENCHMARKS.md) -- Section matching region for construction cost context
+- [Industrial power tariffs](references/POWER-TARIFFS.md) -- Section matching region for power cost scoring
 
 ### Quality Check
 
@@ -163,8 +167,7 @@ Load these files on demand -- do not read upfront:
 5. Validate OZ eligibility against FEDERAL-TAX-GUIDE.md census tract data
 6. If multi-site: verify same scoring methodology applied consistently across all sites
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-site-feasibility-report.md` -- Full report
 2. `<project-name>-site-feasibility-report.json` -- Structured data for downstream skills

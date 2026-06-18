@@ -1,6 +1,10 @@
 ---
 name: fin-due-diligence
 description: "Conduct structured due diligence for data center acquisitions, refinancings, and JV entries with DD tracker, red flag identification, and risk scoring. Use when performing due diligence on a DC asset, evaluating an acquisition target, preparing a DD checklist, or identifying red flags in a data center transaction. Trigger with \"due diligence\", \"DD checklist\", \"acquisition diligence\", \"DC due diligence\", \"red flags\", or \"evaluate this data center deal\"."
+metadata:
+  version: "1.1"
+  category: fin
+  outputs: [due-diligence-report]
 ---
 
 # Due Diligence Tracker
@@ -231,10 +235,9 @@ This skill produces two files:
 
 Load these files on demand -- do not read upfront:
 
-- [Disclaimer framework](../../references/DISCLAIMER-FRAMEWORK.md) -- Required financial disclaimer language
+- [Disclaimer framework](references/DISCLAIMER-FRAMEWORK.md) -- Required financial disclaimer language
 
-## Disclaimers
-
+## Disclaimer
 ---
 
 FINANCIAL DISCLAIMER: The financial projections, cost estimates, and economic

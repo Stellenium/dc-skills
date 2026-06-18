@@ -1,7 +1,12 @@
 ---
 name: predev-mou-framework
 description: "Generate MOU and LOI documents for data center development projects adaptive to government, landowner, utility, and anchor tenant counterparties. Use when drafting an MOU or LOI for a DC deal, structuring early-stage agreements, or formalizing preliminary terms with a counterparty for a data center project. Trigger with \"MOU\", \"LOI\", \"memorandum of understanding\", \"letter of intent\", \"DC preliminary agreement\", or \"early-stage deal terms\"."
-argument-hint: "<counterparty-type>"
+metadata:
+  version: "1.1"
+  category: predev
+  inputs: [site-feasibility-report]
+  outputs: [mou-framework]
+  argument-hint: "<counterparty-type>"
 ---
 
 # MOU/LOI Framework

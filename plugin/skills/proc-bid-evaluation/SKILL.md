@@ -1,6 +1,11 @@
 ---
 name: proc-bid-evaluation
 description: "Evaluate vendor bids for data center projects with weighted scoring, TCO normalization, risk assessment, and recommendation matrix. Use when comparing vendor proposals, scoring bids, evaluating DC procurement responses, or making a recommendation on which vendor to select. Trigger with \"bid evaluation\", \"vendor comparison\", \"score bids\", \"evaluate proposals\", \"vendor selection\", or \"which vendor should I pick?\"."
+metadata:
+  version: "1.1"
+  category: proc
+  inputs: [rfp-document]
+  outputs: [bid-evaluation-memo]
 ---
 
 # Bid Evaluation & Vendor Selection
@@ -8,6 +13,18 @@ description: "Evaluate vendor bids for data center projects with weighted scorin
 Evaluate vendor bids with weighted scoring methodology producing a recommendation
 memo with comparison matrix, scoring rationale, and risk assessment. Produces a
 defensible evaluation document suitable for procurement committee review and audit trail.
+
+## What I Need from Upstream
+
+**From rfp-document (proc-rfp-generator):**
+- Original evaluation criteria and weights
+- Technical requirements (for compliance checking)
+- Submission requirements (for responsiveness check)
+- Commercial terms (for price comparison baseline)
+- Scoring methodology defined in the RFP
+
+If upstream RFP artifact is not available, I will ask you to provide
+the evaluation criteria and technical requirements directly.
 
 ## Phase 1: Critical Discovery
 
@@ -81,18 +98,6 @@ For all methodologies:
 2. What cost elements need normalization? (mobilization, overhead, profit, escalation)
 3. Should lifecycle cost (TCO) be considered or just initial price?
 
-## What I Need from Upstream
-
-**From rfp-document (proc-rfp-generator):**
-- Original evaluation criteria and weights
-- Technical requirements (for compliance checking)
-- Submission requirements (for responsiveness check)
-- Commercial terms (for price comparison baseline)
-- Scoring methodology defined in the RFP
-
-If upstream RFP artifact is not available, I will ask you to provide
-the evaluation criteria and technical requirements directly.
-
 ## Evaluation Process
 
 ### Step 1: Responsiveness Check
@@ -149,8 +154,7 @@ the evaluation criteria and technical requirements directly.
 | Qualifications emphasis | Medium | Medium | Very High | Medium | Low | Low |
 | Security screening | None | Limited | Extensive | Limited | None | None |
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Markdown Report: `<project-name>-bid-evaluation-memo.md`

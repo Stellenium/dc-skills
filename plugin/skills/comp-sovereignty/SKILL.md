@@ -1,7 +1,11 @@
 ---
 name: comp-sovereignty
 description: "Assess data sovereignty and regulatory compliance for data center projects including residency requirements, cross-border transfer, and AI regulation. Use when evaluating data sovereignty requirements, assessing GDPR/regulatory compliance for a DC location, planning sovereign cloud infrastructure, or understanding cross-border data transfer rules. Trigger with \"data sovereignty\", \"regulatory compliance\", \"GDPR\", \"data residency\", \"sovereign cloud\", \"cross-border data\", or \"sovereign data center\"."
-argument-hint: "<jurisdiction>"
+metadata:
+  version: "1.1"
+  category: comp
+  outputs: [sovereignty-assessment]
+  argument-hint: "<jurisdiction>"
 ---
 
 # Sovereignty & Regulatory Assessment
@@ -11,6 +15,19 @@ center projects. Evaluates data residency obligations, cross-border transfer mec
 AI regulation applicability, ownership restrictions, and defense classification requirements.
 Produces a sovereignty assessment with COMPLIANT, CONDITIONALLY COMPLIANT, or NON-COMPLIANT
 determination per applicable framework.
+
+## What I Need from Upstream
+
+This skill can be invoked independently -- no upstream artifacts required.
+
+**If site-feasibility-report is available (from predev-site-feasibility):**
+- Target jurisdiction and geographic location
+- Facility type classification
+- Regulatory constraint flags identified during site evaluation
+- Sovereignty factor score and notes
+
+If upstream data is not available, the skill will gather jurisdiction and facility
+details directly from discovery questions.
 
 ## Phase 1: Critical Discovery
 
@@ -113,19 +130,6 @@ If workload type includes **AI training** or **AI inference**:
 3. Is the AI system customer-facing? (affects EU AI Act classification)
 4. China market exposure? (algorithm filing requirements)
 
-## What I Need from Upstream
-
-This skill can be invoked independently -- no upstream artifacts required.
-
-**If site-feasibility-report is available (from predev-site-feasibility):**
-- Target jurisdiction and geographic location
-- Facility type classification
-- Regulatory constraint flags identified during site evaluation
-- Sovereignty factor score and notes
-
-If upstream data is not available, the skill will gather jurisdiction and facility
-details directly from discovery questions.
-
 ## Analysis & Output
 
 ### Process
@@ -163,11 +167,10 @@ Overall status is the worst-case across all frameworks (any NON-COMPLIANT = over
 
 Load these files on demand -- do not read upfront:
 
-- [Regulatory matrix](../../references/REGULATORY-MATRIX.md) -- Country-specific data protection, AI regulation, data residency, and foreign ownership requirements
+- [Regulatory matrix](references/REGULATORY-MATRIX.md) -- Country-specific data protection, AI regulation, data residency, and foreign ownership requirements
 - [Sovereignty frameworks](references/sovereignty-frameworks.md) -- Detailed framework comparison: EU AI Act tiers, GDPR adequacy, defense classifications, sovereign AI initiatives
 
-## Output Template
-
+## Output
 This skill produces two files:
 1. `<project-name>-sovereignty-assessment.md` -- Full report
 2. `<project-name>-sovereignty-assessment.json` -- Structured data for downstream skills

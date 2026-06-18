@@ -1,6 +1,12 @@
 ---
 name: eng-btm-power
 description: "Evaluate behind-the-meter power generation for data centers including gas turbines, solar PV, wind, BESS, and fuel cells with LCOE comparison. Use when evaluating on-site power generation, sizing BTM generation, comparing grid vs self-generation economics, or designing microgrid solutions for a DC. Trigger with \"behind the meter\", \"BTM power\", \"on-site generation\", \"microgrid\", \"self-generation\", \"solar for data center\", or \"gas turbine for DC\"."
+metadata:
+  version: "1.1"
+  category: eng
+  effort: high
+  inputs: [power-capacity-model]
+  outputs: [btm-power-assessment]
 ---
 
 # Behind-the-Meter Power Assessment
@@ -147,9 +153,9 @@ If BESS is selected:
 
 Load these files on demand -- do not read upfront:
 
-- [Solar and wind resource data](../../references/SOLAR-WIND-RESOURCE.md) -- GHI by region, wind capacity factors, seasonal variation
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- ITC rates (6-50% depending on adders), PTC rates, safe harbor rules, post-OBBBA changes
-- [Power tariffs](../../references/POWER-TARIFFS.md) -- Grid electricity tariffs by region for grid vs BTM cost comparison
+- [Solar and wind resource data](references/SOLAR-WIND-RESOURCE.md) -- GHI by region, wind capacity factors, seasonal variation
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- ITC rates (6-50% depending on adders), PTC rates, safe harbor rules, post-OBBBA changes
+- [Power tariffs](references/POWER-TARIFFS.md) -- Grid electricity tariffs by region for grid vs BTM cost comparison
 
 ### Validation Loop
 

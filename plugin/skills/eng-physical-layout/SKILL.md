@@ -1,6 +1,11 @@
 ---
 name: eng-physical-layout
 description: "Design data center hall layout including whitespace planning, hot/cold aisle containment, cable management, and rack placement. Use when laying out a data center floor, planning aisle containment, optimizing rack placement, or designing cable pathways and whitespace allocation. Trigger with \"floor layout\", \"hall design\", \"aisle containment\", \"rack placement\", \"whitespace planning\", \"cable management\", or \"DC physical layout\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [cooling-design-report, power-capacity-model]
+  outputs: [physical-layout-plan]
 ---
 
 # Physical Layout Planning
@@ -131,7 +136,7 @@ If Phase 1 answer is **Renovation**:
 
 Load these files on demand -- do not read upfront:
 
-- [GPU specifications](../../references/GPU-REFERENCE.md) -- Section matching accelerator type for per-rack power density and cooling requirements (H100 racks ~40-70kW, GB200 NVL72 racks ~120kW)
+- [GPU specifications](references/GPU-REFERENCE.md) -- Section matching accelerator type for per-rack power density and cooling requirements (H100 racks ~40-70kW, GB200 NVL72 racks ~120kW)
 
 ### Quality Check
 

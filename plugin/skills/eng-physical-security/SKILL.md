@@ -1,6 +1,10 @@
 ---
 name: eng-physical-security
 description: "Design data center physical security including tiered zones, CCTV, access control, OT/IT network segmentation, and compliance mapping. Use when designing security for a DC, planning access control systems, designing CCTV coverage, or mapping security requirements to compliance frameworks. Trigger with \"physical security\", \"access control\", \"CCTV design\", \"security zones\", \"DC security\", or \"data center security design\"."
+metadata:
+  version: "1.1"
+  category: eng
+  outputs: [security-design]
 ---
 
 # Physical Security Design

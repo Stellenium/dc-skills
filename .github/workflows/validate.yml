@@ -5,14 +5,14 @@ on:
     paths:
       - 'plugin/skills/**'
       - 'plugin/references/**'
+      - 'plugin/scripts/**'
       - 'plugin/SKILL-TEMPLATE.md'
-      - 'plugin/scripts/validate-all.sh'
   pull_request:
     paths:
       - 'plugin/skills/**'
       - 'plugin/references/**'
+      - 'plugin/scripts/**'
       - 'plugin/SKILL-TEMPLATE.md'
-      - 'plugin/scripts/validate-all.sh'
 
 jobs:
   validate:
@@ -22,7 +22,36 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run lightweight validation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate skills (frontmatter + self-containment + spec rules)
+        run: python3 plugin/scripts/validate-skills.py
+
+      - name: References drift-check
         run: |
-          chmod +x plugin/scripts/validate-all.sh
-          cd plugin && ./scripts/validate-all.sh
+          python3 plugin/scripts/sync-references.py
+          git diff --exit-code -- plugin/skills || {
+            echo "::error::Generated reference copies are out of sync. Run 'python3 plugin/scripts/sync-references.py' and commit the result.";
+            exit 1;
+          }
+
+      - name: Compile all skill scripts
+        run: |
+          shopt -s nullglob
+          files=(plugin/skills/*/scripts/*.py)
+          if [ ${#files[@]} -gt 0 ]; then
+            python3 -m py_compile "${files[@]}"
+          fi
+
+      - name: Lint all evals.json
+        run: |
+          for f in plugin/skills/*/evals/evals.json; do
+            case "$f" in */_template/*) continue;; esac
+            python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"
+          done

@@ -1,6 +1,11 @@
 ---
 name: eng-density-upgrade
 description: "Plan air-to-liquid cooling retrofits for live data center facilities upgrading from 5-15 kW/rack to 30-100+ kW/rack for AI/HPC workloads. Use when upgrading rack density, retrofitting cooling for GPU workloads, planning live facility upgrades, or transitioning from air to liquid cooling in an existing DC. Trigger with \"density upgrade\", \"cooling retrofit\", \"air to liquid\", \"rack density upgrade\", \"GPU retrofit\", or \"upgrade existing DC for AI\"."
+metadata:
+  version: "1.1"
+  category: eng
+  inputs: [cooling-design-report]
+  outputs: [density-upgrade-plan]
 ---
 
 # Density Upgrade Planning (Air-to-Liquid Retrofit)

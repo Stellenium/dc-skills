@@ -1,6 +1,11 @@
 ---
 name: bd-government-proposal
 description: "Generate a polished government proposal with strategy alignment, economic impact quantification, and ask/offer matrix for DC incentive negotiations. Use when pitching a data center to a government, requesting incentives, writing a government proposal, or structuring an ask/offer for tax breaks and infrastructure support. Trigger with \"government proposal\", \"incentive request\", \"DC government pitch\", \"tax incentive negotiation\", \"ask/offer matrix\", or \"pitch to the government\"."
+metadata:
+  version: "1.1"
+  category: bd
+  inputs: [site-feasibility-report]
+  outputs: [government-proposal]
 ---
 
 # Government Proposal Generator
@@ -12,6 +17,18 @@ the priorities and language of each audience.
 
 This skill produces a submission-ready narrative document, not a data table.
 The proposal IS the deliverable.
+
+## What I Need from Upstream
+
+**From site-feasibility-report (predev-site-feasibility):**
+- Project location and site scoring results
+- Opportunity Zone eligibility (for US projects)
+- Tax incentive preliminary assessment
+- Utility availability and capacity
+- Workforce availability scoring
+
+If upstream artifact is not available, I will gather project details
+directly through discovery questions.
 
 ## Phase 1: Critical Discovery
 
@@ -157,28 +174,15 @@ If counterparty is **Foreign government:**
 
 Load references: REGULATORY-MATRIX.md for data protection and ownership requirements, DFI-FUNDING.md for development finance institution alignment (when available).
 
-## What I Need from Upstream
-
-**From site-feasibility-report (predev-site-feasibility):**
-- Project location and site scoring results
-- Opportunity Zone eligibility (for US projects)
-- Tax incentive preliminary assessment
-- Utility availability and capacity
-- Workforce availability scoring
-
-If upstream artifact is not available, I will gather project details
-directly through discovery questions.
-
 ## Reference Data
 
 Load on demand -- do not read upfront:
 
-- [Regulatory matrix](../../references/REGULATORY-MATRIX.md) -- Country-level regulatory data for sovereign framing (foreign government path)
-- [US state incentives](../../references/US-STATE-INCENTIVES.md) -- State-specific incentive programs, thresholds, and clawback provisions (state/municipal paths)
-- [Federal tax guide](../../references/FEDERAL-TAX-GUIDE.md) -- OZ eligibility and federal incentive programs (federal/state paths)
+- [Regulatory matrix](references/REGULATORY-MATRIX.md) -- Country-level regulatory data for sovereign framing (foreign government path)
+- [US state incentives](references/US-STATE-INCENTIVES.md) -- State-specific incentive programs, thresholds, and clawback provisions (state/municipal paths)
+- [Federal tax guide](references/FEDERAL-TAX-GUIDE.md) -- OZ eligibility and federal incentive programs (federal/state paths)
 
-## Output Template
-
+## Output
 This skill produces two files:
 
 ### Narrative Document: `<project-name>-government-proposal.md`
